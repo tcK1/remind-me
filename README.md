@@ -1,4 +1,6 @@
-# Remind Me
+<p align="center">
+  <img src="docs/header.png" width="840" alt="Remind Me: reminders for the things you keep forgetting. A thrall spell, a divine super combat potion, an antipoison, a ring of recoil and a rock hammer, each marked the way the plugin shows them.">
+</p>
 
 Shows hints to remind you to do things you keep forgetting, like casting
 thralls or Vengeance, or drinking boost potions.
