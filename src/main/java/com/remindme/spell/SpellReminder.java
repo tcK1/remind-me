@@ -7,6 +7,7 @@ import com.remindme.ReminderDisplay.Shown;
 import com.remindme.ReminderMark;
 import com.remindme.ReminderOverride;
 import com.remindme.Rune;
+import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.List;
@@ -31,6 +32,9 @@ import net.runelite.client.plugins.Plugin;
  */
 public abstract class SpellReminder implements Reminder
 {
+	// The size of a spell's slot in the spellbook, and of resource packs' spell icons.
+	private static final int SPELL_SLOT_SIZE = 24;
+
 	protected final SpellServices services;
 	protected final Client client;
 	protected final RemindMeConfig config;
@@ -135,7 +139,7 @@ public abstract class SpellReminder implements Reminder
 		iconOverride = null;
 		services.getSpriteManager().getSpriteAsync(iconSpriteId, 0, image ->
 		{
-			cacheIcon = image;
+			cacheIcon = padToSpellSlot(image);
 			iconDirty = true;
 		});
 	}
@@ -328,5 +332,25 @@ public abstract class SpellReminder implements Reminder
 		{
 			display.setIcon(icon);
 		}
+	}
+
+	/**
+	 * The game's spell sprites are cropped tight, 16 to 20 pixels, while resource packs draw theirs on a full
+	 * 24 pixel spellbook slot. Icons are scaled to the icon size as a whole, so the game's came out bigger.
+	 * Centring the sprite, at its own size, on a slot-sized picture makes both come out the same size.
+	 */
+	static BufferedImage padToSpellSlot(BufferedImage sprite)
+	{
+		if (sprite == null)
+		{
+			return null;
+		}
+		int width = Math.max(SPELL_SLOT_SIZE, sprite.getWidth());
+		int height = Math.max(SPELL_SLOT_SIZE, sprite.getHeight());
+		BufferedImage padded = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
+		Graphics2D graphics = padded.createGraphics();
+		graphics.drawImage(sprite, (width - sprite.getWidth()) / 2, (height - sprite.getHeight()) / 2, null);
+		graphics.dispose();
+		return padded;
 	}
 }
