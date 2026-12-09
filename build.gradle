@@ -23,6 +23,7 @@ dependencies {
 	annotationProcessor 'org.projectlombok:lombok:1.18.30'
 
 	testImplementation 'junit:junit:4.12'
+	testImplementation 'org.mockito:mockito-core:5.11.0'
 	testImplementation group: 'net.runelite', name:'client', version: runeLiteVersion
 	testImplementation group: 'net.runelite', name:'jshell', version: runeLiteVersion
 }
@@ -32,6 +33,15 @@ group = 'com.remindme'
 tasks.withType(JavaCompile).configureEach {
 	options.encoding = 'UTF-8'
 	options.release.set(11)
+}
+
+test {
+	// Fonts and images are drawn off screen.
+	systemProperty 'java.awt.headless', 'true'
+	testLogging {
+		events 'failed'
+		exceptionFormat 'full'
+	}
 }
 
 tasks.register('run', JavaExec) {
