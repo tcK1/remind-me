@@ -2,7 +2,7 @@
   <img src="docs/header.png" width="840" alt="Remind Me. A thrall spell, a divine super combat potion, an antipoison, a ring of recoil and a rock hammer, each marked the way the plugin shows them.">
 </p>
 
-<img src="docs/config.gif" align="right" width="241" alt="Scrolling through the Remind Me config panel: the equipment reminders, then the Slayer ones.">
+<img src="docs/config.gif" align="right" width="261" alt="Scrolling through the Remind Me config panel: the equipment reminders, then the Slayer ones.">
 
 Shows hints to remind you to do things you keep forgetting, like casting
 thralls or Vengeance, or drinking boost potions.
