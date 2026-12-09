@@ -2241,7 +2241,7 @@ public interface RemindMeConfig extends Config
 	@ConfigItem(
 		keyName = "rubyDiamondBoltsEquipEnabled",
 		name = "Switch reminder",
-		description = "Show an orange ! with the bolts to switch to, when they'd deal more damage per shot",
+		description = "Show the bolts to switch to with orange swap arrows, when they'd deal more damage per shot",
 		section = rubyDiamondBoltsSection,
 		position = 0
 	)
