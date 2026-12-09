@@ -1,5 +1,6 @@
 package com.remindme.equipment;
 
+import com.remindme.ConfigKeys;
 import lombok.Getter;
 import net.runelite.api.EquipmentInventorySlot;
 import net.runelite.api.gameval.ItemID;
@@ -82,18 +83,9 @@ enum ChargedItem
 		this.checkBank = checkBank;
 		this.slot = slot;
 		this.alternatives = alternatives;
-		this.configKey = camelCase(name());
+		this.configKey = ConfigKeys.camelCase(name());
 	}
 
-	private static String camelCase(String constant)
-	{
-		StringBuilder key = new StringBuilder();
-		for (String word : constant.toLowerCase().split("_"))
-		{
-			key.append(key.length() == 0 ? word : Character.toUpperCase(word.charAt(0)) + word.substring(1));
-		}
-		return key.toString();
-	}
 
 	/**
 	 * Whether {@code wornId}, the item in this one's slot, is this item or one that does its job.

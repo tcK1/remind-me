@@ -32,6 +32,9 @@ public class ReminderOverlay extends Overlay
 	private final RemindMeConfig config;
 	private final FlashAnimation flashAnimation;
 
+	// The mark's font at the size it was last drawn, so it's only derived again when the size changes.
+	private Font markFont;
+
 	@Setter
 	private BufferedImage icon;
 	@Setter
@@ -104,14 +107,17 @@ public class ReminderOverlay extends Overlay
 	 */
 	Dimension paint(Graphics2D graphics)
 	{
-
 		int size = config.overlayIconSize();
 		double scale = size / (double) Math.max(icon.getWidth(), icon.getHeight());
 		int iconWidth = (int) Math.round(icon.getWidth() * scale);
 		int iconHeight = (int) Math.round(icon.getHeight() * scale);
 
-		Font font = FontManager.getRunescapeBoldFont().deriveFont(size * MARK_SIZE_RATIO);
-		graphics.setFont(font);
+		float fontSize = size * MARK_SIZE_RATIO;
+		if (markFont == null || markFont.getSize2D() != fontSize)
+		{
+			markFont = FontManager.getRunescapeBoldFont().deriveFont(fontSize);
+		}
+		graphics.setFont(markFont);
 
 		Composite originalComposite = graphics.getComposite();
 		Object originalInterpolation = graphics.getRenderingHint(RenderingHints.KEY_INTERPOLATION);

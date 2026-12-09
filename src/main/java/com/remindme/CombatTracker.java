@@ -44,6 +44,16 @@ public class CombatTracker
 		return client.getTickCount() - lastPlayerFightTick <= COMBAT_TIMEOUT_TICKS;
 	}
 
+	/**
+	 * The NPC the local player is interacting with, e.g. attacking, or null.
+	 */
+	public NPC target()
+	{
+		Player player = client.getLocalPlayer();
+		Actor target = player == null ? null : player.getInteracting();
+		return target instanceof NPC ? (NPC) target : null;
+	}
+
 	public void reset()
 	{
 		lastCombatTick = Integer.MIN_VALUE / 2;

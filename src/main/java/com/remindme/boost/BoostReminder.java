@@ -1,155 +1,84 @@
 package com.remindme.boost;
 
-import com.remindme.RemindMeConfig;
-import com.remindme.RemindMePlugin;
-import com.remindme.CombatStyle;
 import com.remindme.CombatStyleTracker;
 import com.remindme.CombatTracker;
-import com.remindme.ReminderDisplay;
 import com.remindme.ReminderDisplay.Shown;
-import com.remindme.ReminderDisplayFactory;
+import com.remindme.ReminderGroup;
 import com.remindme.ReminderMark;
+import com.remindme.ReminderServices;
 import java.util.ArrayList;
-import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.inject.Inject;
 import javax.inject.Singleton;
-import net.runelite.api.Client;
 import net.runelite.api.Item;
 import net.runelite.api.ItemContainer;
 import net.runelite.api.Skill;
 import net.runelite.api.gameval.InventoryID;
 import net.runelite.api.gameval.VarbitID;
-import net.runelite.client.Notifier;
-import net.runelite.client.config.Notification;
-import net.runelite.client.game.ItemManager;
-import net.runelite.client.util.AsyncBufferedImage;
 
 /**
  * Reminds the player to boost a combat skill: in combat, fighting with the matching style, with a skill's
  * boost at or below the threshold, and an item in the inventory that boosts it. One reminder per style.
  */
 @Singleton
-public class BoostReminder
+public class BoostReminder extends ReminderGroup<BoostStyle>
 {
-	private static final Skill[] RANGED_SKILLS = {Skill.RANGED};
-	private static final Skill[] MAGIC_SKILLS = {Skill.MAGIC};
-
-	private final Client client;
-	private final RemindMeConfig config;
 	private final CombatTracker combatTracker;
 	private final CombatStyleTracker combatStyleTracker;
-	private final ReminderDisplayFactory displayFactory;
-	private final ItemManager itemManager;
-	private final Notifier notifier;
 
-	private final Map<BoostStyle, ReminderDisplay> displays = new EnumMap<>(BoostStyle.class);
-	// The item each display's icon shows, so it's only reloaded when that changes.
-	private final Map<BoostStyle, Integer> iconItemIds = new EnumMap<>(BoostStyle.class);
-	// Whether each reminder was showing last tick, to notify only when it appears.
-	private final Map<BoostStyle, Boolean> active = new EnumMap<>(BoostStyle.class);
 	// Item ID -> name without the dose suffix.
 	private final Map<Integer, String> baseNames = new HashMap<>();
 
 	@Inject
-	BoostReminder(Client client, RemindMeConfig config, CombatTracker combatTracker,
-		CombatStyleTracker combatStyleTracker, ReminderDisplayFactory displayFactory, ItemManager itemManager,
-		Notifier notifier)
+	BoostReminder(ReminderServices services, CombatTracker combatTracker, CombatStyleTracker combatStyleTracker)
 	{
-		this.client = client;
-		this.config = config;
+		super(services, BoostStyle.class);
 		this.combatTracker = combatTracker;
 		this.combatStyleTracker = combatStyleTracker;
-		this.displayFactory = displayFactory;
-		this.itemManager = itemManager;
-		this.notifier = notifier;
 	}
 
-	public void startUp(RemindMePlugin plugin)
+	@Override
+	protected String settingsKey(BoostStyle style)
 	{
-		for (BoostStyle style : BoostStyle.values())
-		{
-			displays.put(style, displayFactory.create(plugin, "remindMeBoost" + style.getDisplayName()));
-		}
-		iconItemIds.clear();
-		active.clear();
+		return style.getDisplayName().toLowerCase() + "Boost";
 	}
 
-	public void shutDown()
+	@Override
+	protected int defaultIconItemId(BoostStyle style)
 	{
-		displays.values().forEach(ReminderDisplay::shutDown);
-		displays.clear();
+		return style.getEditModeItemId();
 	}
 
-	/**
-	 * Re-evaluates the reminders. Call on the client thread, once per tick.
-	 */
-	public void update()
+	@Override
+	protected ReminderMark editModeMark()
 	{
-		if (displays.isEmpty())
-		{
-			return;
-		}
-		CombatStyle fighting = combatTracker.isInCombat() ? combatStyleTracker.current() : null;
-
-		for (BoostStyle style : BoostStyle.values())
-		{
-			ReminderDisplay display = displays.get(style);
-			if (!enabled(style))
-			{
-				display.hide();
-				active.put(style, false);
-				continue;
-			}
-
-			if (config.editMode())
-			{
-				setIcon(style, style.getEditModeItemId());
-				display.show(new Shown(ReminderMark.BOOST,
-					style.getDisplayName() + " boost reminder (edit mode)", flash(style)));
-				continue;
-			}
-
-			Shown shown = null;
-			if (fighting == style.getCombatStyle())
-			{
-				shown = check(style);
-			}
-
-			boolean now = shown != null;
-			if (now && !active.getOrDefault(style, false))
-			{
-				notifier.notify(notification(style), String.join(" ", shown.details));
-			}
-			active.put(style, now);
-			display.show(shown);
-		}
+		return ReminderMark.BOOST;
 	}
 
-	public void animate()
+	@Override
+	protected String editModeName(BoostStyle style)
 	{
-		displays.values().forEach(ReminderDisplay::animate);
-	}
-
-	public void hide()
-	{
-		displays.values().forEach(ReminderDisplay::hide);
-		active.clear();
+		return style.getDisplayName() + " boost reminder";
 	}
 
 	/**
-	 * The reminder to show for {@code style}, or null when no watched skill needs a boost
-	 * or nothing in the inventory can boost one that does.
+	 * The reminder to show for {@code style}, or null when the player isn't fighting with it, no watched skill
+	 * needs a boost, or nothing in the inventory can boost one that does.
 	 */
-	private Shown check(BoostStyle style)
+	@Override
+	protected Shown check(BoostStyle style)
 	{
-		int threshold = threshold(style);
+		if (!combatTracker.isInCombat() || combatStyleTracker.current() != style.getCombatStyle())
+		{
+			return null;
+		}
+		int threshold = setting(style, "Threshold", Integer.class, 0);
 		List<Skill> low = new ArrayList<>();
 		for (Skill skill : watchedSkills(style))
 		{
-			if (client.getBoostedSkillLevel(skill) - client.getRealSkillLevel(skill) <= threshold)
+			if (boost(skill) <= threshold)
 			{
 				low.add(skill);
 			}
@@ -191,7 +120,7 @@ public class BoostReminder
 			List<String> skillNames = new ArrayList<>();
 			for (Skill skill : boosted)
 			{
-				int boost = client.getBoostedSkillLevel(skill) - client.getRealSkillLevel(skill);
+				int boost = boost(skill);
 				tooltip.append("</br>").append(skill.getName()).append(": ")
 					.append(boost >= 0 ? "+" : "").append(boost);
 				skillNames.add(skill.getName());
@@ -202,14 +131,15 @@ public class BoostReminder
 		return null;
 	}
 
+	private int boost(Skill skill)
+	{
+		return client.getBoostedSkillLevel(skill) - client.getRealSkillLevel(skill);
+	}
+
 	private boolean isUsable(String baseName)
 	{
 		// The hearts can be used again only after their cooldown.
-		if (isHeart(baseName))
-		{
-			return client.getVarbitValue(VarbitID.IMBUED_HEART_TIMER) == 0;
-		}
-		return true;
+		return !isHeart(baseName) || client.getVarbitValue(VarbitID.IMBUED_HEART_TIMER) == 0;
 	}
 
 	private static boolean isHeart(String baseName)
@@ -223,28 +153,7 @@ public class BoostReminder
 			id -> BoostItems.baseName(itemManager.getItemComposition(id).getName()));
 	}
 
-	private void setIcon(BoostStyle style, int itemId)
-	{
-		Integer current = iconItemIds.get(style);
-		if (current != null && current == itemId)
-		{
-			return;
-		}
-		iconItemIds.put(style, itemId);
-		ReminderDisplay display = displays.get(style);
-		AsyncBufferedImage image = itemManager.getImage(itemId);
-		image.onLoaded(() ->
-		{
-			// Skip if the icon changed to another item while this one loaded.
-			Integer latest = iconItemIds.get(style);
-			if (latest != null && latest == itemId)
-			{
-				display.setIcon(image);
-			}
-		});
-	}
-
-	private Skill[] watchedSkills(BoostStyle style)
+	private List<Skill> watchedSkills(BoostStyle style)
 	{
 		switch (style)
 		{
@@ -262,63 +171,11 @@ public class BoostReminder
 				{
 					skills.add(Skill.DEFENCE);
 				}
-				return skills.toArray(new Skill[0]);
+				return skills;
 			case RANGED:
-				return RANGED_SKILLS;
+				return List.of(Skill.RANGED);
 			default:
-				return MAGIC_SKILLS;
-		}
-	}
-
-	private boolean enabled(BoostStyle style)
-	{
-		switch (style)
-		{
-			case MELEE:
-				return config.meleeBoostEnabled();
-			case RANGED:
-				return config.rangedBoostEnabled();
-			default:
-				return config.magicBoostEnabled();
-		}
-	}
-
-	private Notification notification(BoostStyle style)
-	{
-		switch (style)
-		{
-			case MELEE:
-				return config.meleeBoostNotify().resolve(config.notification());
-			case RANGED:
-				return config.rangedBoostNotify().resolve(config.notification());
-			default:
-				return config.magicBoostNotify().resolve(config.notification());
-		}
-	}
-
-	private boolean flash(BoostStyle style)
-	{
-		switch (style)
-		{
-			case MELEE:
-				return config.meleeBoostFlash().resolve(config.flash());
-			case RANGED:
-				return config.rangedBoostFlash().resolve(config.flash());
-			default:
-				return config.magicBoostFlash().resolve(config.flash());
-		}
-	}
-
-	private int threshold(BoostStyle style)
-	{
-		switch (style)
-		{
-			case MELEE:
-				return config.meleeBoostThreshold();
-			case RANGED:
-				return config.rangedBoostThreshold();
-			default:
-				return config.magicBoostThreshold();
+				return List.of(Skill.MAGIC);
 		}
 	}
 }

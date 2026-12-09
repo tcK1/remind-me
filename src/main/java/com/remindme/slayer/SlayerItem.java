@@ -1,6 +1,7 @@
 package com.remindme.slayer;
 
 import java.util.Set;
+import com.remindme.ConfigKeys;
 import lombok.Getter;
 import net.runelite.api.gameval.ItemID;
 
@@ -124,16 +125,6 @@ enum SlayerItem
 		this.itemNames = itemNames;
 		this.monsters = monsters;
 		this.tasks = tasks;
-		this.configKey = camelCase(name());
-	}
-
-	private static String camelCase(String constant)
-	{
-		StringBuilder key = new StringBuilder();
-		for (String word : constant.toLowerCase().split("_"))
-		{
-			key.append(key.length() == 0 ? word : Character.toUpperCase(word.charAt(0)) + word.substring(1));
-		}
-		return key.toString();
+		this.configKey = ConfigKeys.camelCase(name());
 	}
 }

@@ -24,8 +24,11 @@ public class ReminderInfoBox extends InfoBox
 	/** Fade step for a fully opaque image. Step 0 is fully transparent. */
 	public static final int OPAQUE = 20;
 
-	// Indexed by fade step, from fully transparent to OPAQUE.
+	// Per mark, indexed by fade step from fully transparent to OPAQUE. Built when a mark is first shown, as a
+	// reminder only ever shows one or two of them.
 	private final Map<ReminderMark, BufferedImage[]> images = new EnumMap<>(ReminderMark.class);
+	// The icon shrunk to fit, which the images are drawn from.
+	private BufferedImage fitted;
 	private ReminderMark mark = ReminderMark.READY;
 	private int fadeStep = OPAQUE;
 
@@ -51,11 +54,8 @@ public class ReminderInfoBox extends InfoBox
 	{
 		this.icon = icon;
 		this.maxSize = maxSize;
-		BufferedImage fitted = fit(icon, maxSize);
-		for (ReminderMark each : ReminderMark.values())
-		{
-			images.put(each, fadeSteps(withMark(fitted, each)));
-		}
+		fitted = fit(icon, maxSize);
+		images.clear();
 		return applyImage();
 	}
 
@@ -114,11 +114,11 @@ public class ReminderInfoBox extends InfoBox
 
 	private boolean applyImage()
 	{
-		BufferedImage[] steps = images.get(mark);
-		if (steps == null)
+		if (fitted == null)
 		{
 			return false;
 		}
+		BufferedImage[] steps = images.computeIfAbsent(mark, each -> fadeSteps(withMark(fitted, each)));
 		BufferedImage image = steps[fadeStep];
 		if (image == getImage())
 		{
