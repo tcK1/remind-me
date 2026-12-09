@@ -111,7 +111,7 @@ public class BoltSwitchReminderTest
 	{
 		equip(RUNE_CROSSBOW, DIAMOND, RUBY);
 		reminder.update();
-		assertEquals(ReminderMark.EQUIP, shown.getMark());
+		assertEquals(ReminderMark.SWAP, shown.getMark());
 		assertEquals("Switch to Ruby bolts (e)</br>Target HP: about 500</br>Damage per shot: ruby 14.9, diamond 10.1",
 			shown.getTooltip());
 		assertEquals(List.of("Switch to Ruby bolts (e)."), fixture.notifications);
