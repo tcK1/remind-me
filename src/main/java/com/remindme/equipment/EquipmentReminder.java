@@ -1,41 +1,31 @@
 package com.remindme.equipment;
 
-import com.remindme.RemindMeConfig;
-import com.remindme.RemindMePlugin;
 import com.remindme.CombatStyle;
 import com.remindme.CombatStyleTracker;
 import com.remindme.CombatTracker;
-import com.remindme.ReminderDisplay;
+import com.remindme.RemindMeConfig;
 import com.remindme.ReminderDisplay.Shown;
-import com.remindme.ReminderDisplayFactory;
+import com.remindme.ReminderGroup;
 import com.remindme.ReminderMark;
-import com.remindme.ReminderOverride;
+import com.remindme.ReminderServices;
 import com.remindme.RunecraftAltar;
 import com.remindme.equipment.ActivityTracker.Activity;
-import java.util.EnumMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 import javax.inject.Inject;
 import javax.inject.Singleton;
-import net.runelite.api.Actor;
-import net.runelite.api.Client;
 import net.runelite.api.EquipmentInventorySlot;
 import net.runelite.api.Item;
 import net.runelite.api.ItemContainer;
 import net.runelite.api.NPC;
-import net.runelite.api.Player;
 import net.runelite.api.Skill;
 import net.runelite.api.events.ItemContainerChanged;
 import net.runelite.api.gameval.InventoryID;
 import net.runelite.api.gameval.ItemID;
 import net.runelite.api.gameval.VarPlayerID;
-import net.runelite.client.Notifier;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
-import net.runelite.client.game.ItemManager;
 import net.runelite.client.game.ItemStats;
-import net.runelite.client.util.AsyncBufferedImage;
 
 /**
  * Reminds the player to put on equipment for an activity: while doing the activity, when it isn't worn and
@@ -43,7 +33,7 @@ import net.runelite.client.util.AsyncBufferedImage;
  * the reminder says it's in the bank. One reminder per item.
  */
 @Singleton
-public class EquipmentReminder
+public class EquipmentReminder extends ReminderGroup<ChargedItem>
 {
 	// Monsters that inflict disease, from https://oldschool.runescape.wiki/w/Disease, plus the Maggot King,
 	// whose disease pools the inoculation bracelet protects from.
@@ -78,110 +68,70 @@ public class EquipmentReminder
 	// What the Shades of Mort'ton temple is repaired with.
 	private static final int[] TEMPLE_MATERIALS = {ItemID.TIMBERBEAM, ItemID.LIMESTONEBRICK, ItemID.SWAMPPASTE};
 
-	private final Client client;
-	private final RemindMeConfig config;
 	private final ConfigManager configManager;
 	private final CombatTracker combatTracker;
 	private final CombatStyleTracker combatStyleTracker;
 	private final ActivityTracker activityTracker;
-	private final ReminderDisplayFactory displayFactory;
-	private final ItemManager itemManager;
-	private final Notifier notifier;
-
-	private final Map<ChargedItem, ReminderDisplay> displays = new EnumMap<>(ChargedItem.class);
-	// Whether each reminder was showing last tick, to notify only when it appears.
-	private final Map<ChargedItem, Boolean> active = new EnumMap<>(ChargedItem.class);
 
 	@Inject
-	EquipmentReminder(Client client, RemindMeConfig config, ConfigManager configManager,
-		CombatTracker combatTracker, CombatStyleTracker combatStyleTracker, ActivityTracker activityTracker, ReminderDisplayFactory displayFactory,
-		ItemManager itemManager, Notifier notifier)
+	EquipmentReminder(ReminderServices services, CombatTracker combatTracker,
+		CombatStyleTracker combatStyleTracker, ActivityTracker activityTracker)
 	{
-		this.client = client;
-		this.config = config;
-		this.configManager = configManager;
+		super(services, ChargedItem.class);
+		this.configManager = services.getConfigManager();
 		this.combatTracker = combatTracker;
 		this.combatStyleTracker = combatStyleTracker;
 		this.activityTracker = activityTracker;
-		this.displayFactory = displayFactory;
-		this.itemManager = itemManager;
-		this.notifier = notifier;
 	}
 
-	public void startUp(RemindMePlugin plugin)
+	@Override
+	protected String settingsKey(ChargedItem item)
 	{
-		for (ChargedItem item : ChargedItem.values())
-		{
-			ReminderDisplay display = displayFactory.create(plugin, "remindMeEquip" + item.getConfigKey());
-			displays.put(item, display);
-			// Each reminder always shows the same item.
-			AsyncBufferedImage image = itemManager.getImage(item.getItemId());
-			image.onLoaded(() -> display.setIcon(image));
-		}
-		active.clear();
+		return item.getConfigKey() + "Equip";
 	}
 
-	public void shutDown()
+	@Override
+	protected int defaultIconItemId(ChargedItem item)
 	{
-		displays.values().forEach(ReminderDisplay::shutDown);
-		displays.clear();
+		return item.getItemId();
 	}
 
-	/**
-	 * Re-evaluates the reminders. Call on the client thread, once per tick.
-	 */
-	public void update()
+	@Override
+	protected ReminderMark editModeMark()
 	{
-		if (displays.isEmpty())
-		{
-			return;
-		}
-		for (ChargedItem item : ChargedItem.values())
-		{
-			ReminderDisplay display = displays.get(item);
-			if (!enabled(item))
-			{
-				display.hide();
-				active.put(item, false);
-				continue;
-			}
+		return ReminderMark.EQUIP;
+	}
 
-			if (config.editMode())
-			{
-				display.show(new Shown(ReminderMark.EQUIP,
-					item.getDisplayName() + " equip reminder (edit mode)", flash(item)));
-				continue;
-			}
+	@Override
+	protected String editModeName(ChargedItem item)
+	{
+		return item.getDisplayName() + " equip reminder";
+	}
 
-			Shown shown = null;
-			if (item == ChargedItem.AMULET_OF_BLOOD_FURY)
-			{
-				shown = bloodFuryReminder();
-			}
-			else if (!isWorn(item) && isDoingActivity(item))
-			{
-				Integer spare = spareInInventory(item);
-				if (spare != null)
-				{
-					String name = item == ChargedItem.SALVE_AMULET
-						? itemManager.getItemComposition(spare).getName() : item.getDisplayName();
-					shown = new Shown(ReminderMark.EQUIP, "Equip " + name, flash(item),
-						List.of("Equip " + name + "!"));
-				}
-				else if (item.isCheckBank() && inBank(item))
-				{
-					String inBank = "Your " + item.getDisplayName().toLowerCase() + " are in the bank";
-					shown = new Shown(ReminderMark.EQUIP, inBank, flash(item), List.of(inBank + "."));
-				}
-			}
-			boolean now = shown != null;
-			if (now && !active.getOrDefault(item, false))
-			{
-				notifier.notify(notify(item).resolve(config.notification()), shown.details.get(0));
-			}
-			active.put(item, now);
-			display.show(shown);
+	@Override
+	protected Shown check(ChargedItem item)
+	{
+		if (item == ChargedItem.AMULET_OF_BLOOD_FURY)
+		{
+			return bloodFuryReminder();
 		}
+		if (isWorn(item) || !isDoingActivity(item))
+		{
+			return null;
+		}
+		Integer spare = spareInInventory(item);
+		if (spare != null)
+		{
+			String name = item == ChargedItem.SALVE_AMULET
+				? itemManager.getItemComposition(spare).getName() : item.getDisplayName();
+			return new Shown(ReminderMark.EQUIP, "Equip " + name, flash(item), List.of("Equip " + name + "!"));
+		}
+		if (item.isCheckBank() && inBank(item))
+		{
+			String inBank = "Your " + item.getDisplayName().toLowerCase() + " are in the bank";
+			return new Shown(ReminderMark.EQUIP, inBank, flash(item), List.of(inBank + "."));
+		}
+		return null;
 	}
 
 	/**
@@ -231,20 +181,10 @@ public class EquipmentReminder
 		return null;
 	}
 
-	public void animate()
-	{
-		displays.values().forEach(ReminderDisplay::animate);
-	}
-
-	public void hide()
-	{
-		displays.values().forEach(ReminderDisplay::hide);
-		active.clear();
-	}
-
 	/**
 	 * Remembers which bank-checked items are in the bank whenever it's open, per account, so it's known
-	 * after the bank is closed and across sessions.
+	 * after the bank is closed and across sessions. Only saves what changed, as every deposit and withdrawal
+	 * lands here.
 	 */
 	@Subscribe
 	public void onItemContainerChanged(ItemContainerChanged event)
@@ -268,7 +208,10 @@ public class EquipmentReminder
 					break;
 				}
 			}
-			configManager.setRSProfileConfiguration(RemindMeConfig.GROUP, bankKey(item), banked);
+			if (banked != inBank(item))
+			{
+				configManager.setRSProfileConfiguration(RemindMeConfig.GROUP, bankKey(item), banked);
+			}
 		}
 	}
 
@@ -289,7 +232,7 @@ public class EquipmentReminder
 		switch (item)
 		{
 			case SALVE_AMULET:
-				return combatTracker.isInCombat() && isUndead(targetName());
+				return combatTracker.isInCombat() && UNDEAD.contains(targetName());
 			case RING_OF_RECOIL:
 			case PHOENIX_NECKLACE:
 			case NECKLACE_OF_FAITH:
@@ -301,7 +244,7 @@ public class EquipmentReminder
 			case EXPEDITIOUS_BRACELET:
 				return combatTracker.isInCombat() && client.getVarpValue(VarPlayerID.SLAYER_COUNT) > 0;
 			case INOCULATION_BRACELET:
-				return combatTracker.isInCombat() && isDiseaseSource(targetName());
+				return combatTracker.isInCombat() && DISEASE_SOURCES.contains(targetName());
 			case DODGY_NECKLACE:
 				return activityTracker.isDoing(Activity.PICKPOCKETING);
 			case BRACELET_OF_CLAY:
@@ -312,7 +255,7 @@ public class EquipmentReminder
 				return altar != null && RunecraftAltar.hasEssence(client) && altar.hasCombiningRunes(client);
 			}
 			case RING_OF_FORGING:
-				return activityTracker.isDoing(Activity.SMELTING) && inInventory(ItemID.IRON_ORE);
+				return activityTracker.isDoing(Activity.SMELTING) && contains(InventoryID.INV, ItemID.IRON_ORE);
 			case PRESCRIPTION_GOGGLES:
 			case AMULET_OF_CHEMISTRY:
 				return activityTracker.isDoing(Activity.MAKING_POTIONS);
@@ -320,36 +263,26 @@ public class EquipmentReminder
 				return activityTracker.isDoing(Activity.FARMING_ALLOTMENT);
 			case RING_OF_PURSUIT:
 				// The noose wand is only used for tracking hunter creatures.
-				return inInventory(ItemID.NOOSE_WAND) || isWearing(ItemID.NOOSE_WAND);
+				return contains(InventoryID.INV, ItemID.NOOSE_WAND) || contains(InventoryID.WORN, ItemID.NOOSE_WAND);
 			case FLAMTAER_BRACELET:
-				return activityTracker.isDoing(Activity.REPAIRING) && hasAny(TEMPLE_MATERIALS);
+				return activityTracker.isDoing(Activity.REPAIRING) && carriesAny(TEMPLE_MATERIALS);
 			default:
 				return false;
 		}
 	}
 
 	/**
-	 * The name, in lower case, of the NPC the player is attacking, or null.
+	 * The name, in lower case, of the NPC the player is attacking, or "" when there's none.
 	 */
 	private String targetName()
 	{
-		Player player = client.getLocalPlayer();
-		Actor target = player == null ? null : player.getInteracting();
-		if (!(target instanceof NPC) || target.getName() == null)
-		{
-			return null;
-		}
-		return target.getName().toLowerCase();
+		NPC target = combatTracker.target();
+		return target == null || target.getName() == null ? "" : target.getName().toLowerCase();
 	}
 
 	private static boolean isVampyre(String name)
 	{
-		return name != null && (name.contains("vampyre") || name.contains("vyre") || NAMED_VAMPYRES.contains(name));
-	}
-
-	private static boolean isUndead(String name)
-	{
-		return name != null && UNDEAD.contains(name);
+		return name.contains("vampyre") || name.contains("vyre") || NAMED_VAMPYRES.contains(name);
 	}
 
 	/**
@@ -382,75 +315,27 @@ public class EquipmentReminder
 		return null;
 	}
 
-	private static boolean isDiseaseSource(String name)
-	{
-		return name != null && DISEASE_SOURCES.contains(name);
-	}
-
 	private boolean isWorn(ChargedItem item)
 	{
 		ItemContainer worn = client.getItemContainer(InventoryID.WORN);
-		if (worn == null)
+		Item inSlot = worn == null ? null : worn.getItem(item.getSlot().getSlotIdx());
+		if (inSlot == null || !item.isSatisfiedBy(inSlot.getId()))
 		{
 			return false;
 		}
-		Item inSlot = worn.getItem(item.getSlot().getSlotIdx());
-		if (inSlot != null && item == ChargedItem.SALVE_AMULET)
-		{
-			// A salve that doesn't work with this style, e.g. an unimbued one with ranged, isn't enough.
-			return item.isSatisfiedBy(inSlot.getId()) && salveWorks(inSlot.getId());
-		}
-		return inSlot != null && item.isSatisfiedBy(inSlot.getId());
+		// A salve that doesn't work with this style, e.g. an unimbued one with ranged, isn't enough.
+		return item != ChargedItem.SALVE_AMULET || salveWorks(inSlot.getId());
 	}
 
-	private boolean isWearing(int itemId)
-	{
-		ItemContainer worn = client.getItemContainer(InventoryID.WORN);
-		return worn != null && worn.contains(itemId);
-	}
-
-	private boolean inInventory(int itemId)
-	{
-		ItemContainer inventory = client.getItemContainer(InventoryID.INV);
-		return inventory != null && inventory.contains(itemId);
-	}
-
-	private boolean hasAny(int[] itemIds)
+	private boolean carriesAny(int[] itemIds)
 	{
 		for (int id : itemIds)
 		{
-			if (inInventory(id))
+			if (contains(InventoryID.INV, id))
 			{
 				return true;
 			}
 		}
 		return false;
-	}
-
-	// Each item's settings are keyed by its config key, e.g. "ringOfRecoilEquipEnabled". Reading them by key
-	// saves a switch over every item for each setting. Unset values fall back to the defaults in the config.
-
-	private boolean enabled(ChargedItem item)
-	{
-		Boolean value = configManager.getConfiguration(RemindMeConfig.GROUP,
-			item.getConfigKey() + "EquipEnabled", Boolean.class);
-		return value == null || value;
-	}
-
-	private boolean flash(ChargedItem item)
-	{
-		return override(item, "EquipFlashOverride").resolve(config.flash());
-	}
-
-	private ReminderOverride notify(ChargedItem item)
-	{
-		return override(item, "EquipNotify");
-	}
-
-	private ReminderOverride override(ChargedItem item, String suffix)
-	{
-		ReminderOverride value = configManager.getConfiguration(RemindMeConfig.GROUP,
-			item.getConfigKey() + suffix, ReminderOverride.class);
-		return value == null ? ReminderOverride.DEFAULT : value;
 	}
 }

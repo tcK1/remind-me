@@ -1,6 +1,7 @@
 package com.remindme.spell;
 
 import com.remindme.RemindMeConfig;
+import com.remindme.Reminder;
 import com.remindme.ReminderDisplay;
 import com.remindme.ReminderDisplay.Shown;
 import com.remindme.ReminderMark;
@@ -28,7 +29,7 @@ import net.runelite.client.plugins.Plugin;
  * Nothing runs unless the player can cast the spell at all ({@link #canEverCast()}): high enough Magic,
  * quest done.
  */
-public abstract class SpellReminder
+public abstract class SpellReminder implements Reminder
 {
 	protected final SpellServices services;
 	protected final Client client;
@@ -126,6 +127,7 @@ public abstract class SpellReminder
 
 	// --- Lifecycle ---
 
+	@Override
 	public void startUp(Plugin plugin)
 	{
 		display = services.getDisplayFactory().create(plugin, overlayName);
@@ -138,15 +140,14 @@ public abstract class SpellReminder
 		});
 	}
 
+	@Override
 	public void shutDown()
 	{
 		display.shutDown();
 		display = null;
 	}
 
-	/**
-	 * Re-evaluates the reminder. Call on the client thread, once per tick.
-	 */
+	@Override
 	public void update()
 	{
 		if (display == null)
@@ -212,6 +213,7 @@ public abstract class SpellReminder
 		display.show(cast != null ? cast : requirements);
 	}
 
+	@Override
 	public void animate()
 	{
 		if (display != null)
@@ -220,6 +222,7 @@ public abstract class SpellReminder
 		}
 	}
 
+	@Override
 	public void hide()
 	{
 		castShowing = false;

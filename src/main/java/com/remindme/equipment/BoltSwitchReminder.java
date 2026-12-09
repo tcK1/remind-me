@@ -1,26 +1,25 @@
 package com.remindme.equipment;
 
 import com.remindme.RemindMeConfig;
-import com.remindme.RemindMePlugin;
 import com.remindme.CombatStyle;
 import com.remindme.CombatStyleTracker;
 import com.remindme.CombatTracker;
+import com.remindme.Reminder;
 import com.remindme.ReminderDisplay;
 import com.remindme.ReminderDisplay.Shown;
 import com.remindme.ReminderDisplayFactory;
 import com.remindme.ReminderMark;
+import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 import javax.inject.Inject;
 import javax.inject.Singleton;
-import net.runelite.api.Actor;
 import net.runelite.api.Client;
 import net.runelite.api.EquipmentInventorySlot;
 import net.runelite.api.HitsplatID;
 import net.runelite.api.Item;
 import net.runelite.api.ItemContainer;
 import net.runelite.api.NPC;
-import net.runelite.api.Player;
 import net.runelite.api.Prayer;
 import net.runelite.api.Skill;
 import net.runelite.api.events.HitsplatApplied;
@@ -33,6 +32,7 @@ import net.runelite.client.eventbus.Subscribe;
 import net.runelite.client.game.ItemManager;
 import net.runelite.client.game.ItemStats;
 import net.runelite.client.game.NPCManager;
+import net.runelite.client.plugins.Plugin;
 import net.runelite.client.util.AsyncBufferedImage;
 
 /**
@@ -53,7 +53,7 @@ import net.runelite.client.util.AsyncBufferedImage;
  * the target's defence, so accuracy is how often the player's bolts have hit this target, starting from a guess.
  */
 @Singleton
-public class BoltSwitchReminder
+public class BoltSwitchReminder implements Reminder
 {
 	private static final Set<Integer> RUBY_BOLTS = Set.of(
 		ItemID.XBOWS_CROSSBOW_BOLTS_ADAMANTITE_TIPPED_RUBY_ENCHANTED, ItemID.DRAGON_BOLTS_ENCHANTED_RUBY);
@@ -117,7 +117,8 @@ public class BoltSwitchReminder
 		this.notifier = notifier;
 	}
 
-	public void startUp(RemindMePlugin plugin)
+	@Override
+	public void startUp(Plugin plugin)
 	{
 		display = displayFactory.create(plugin, "remindMeEquipRubyDiamondBolts");
 		iconItemId = -1;
@@ -125,15 +126,14 @@ public class BoltSwitchReminder
 		resetAccuracy(null);
 	}
 
+	@Override
 	public void shutDown()
 	{
 		display.shutDown();
 		display = null;
 	}
 
-	/**
-	 * Re-evaluates the reminder. Call on the client thread, once per tick.
-	 */
+	@Override
 	public void update()
 	{
 		if (display == null)
@@ -164,6 +164,7 @@ public class BoltSwitchReminder
 		display.show(shown);
 	}
 
+	@Override
 	public void animate()
 	{
 		if (display != null)
@@ -172,6 +173,7 @@ public class BoltSwitchReminder
 		}
 	}
 
+	@Override
 	public void hide()
 	{
 		if (display != null)
@@ -234,7 +236,7 @@ public class BoltSwitchReminder
 			return null;
 		}
 
-		NPC target = target();
+		NPC target = combatTracker.target();
 		Integer maxHp = target == null ? null : npcManager.getHealth(target.getId());
 		if (maxHp == null || maxHp <= 0)
 		{
@@ -264,7 +266,7 @@ public class BoltSwitchReminder
 		String tooltip = "Switch to " + name
 			+ "</br>Target HP: about " + targetHp
 			+ "</br>Damage per shot: ruby " + format(rubyDamage) + ", diamond " + format(diamondDamage);
-		return new Shown(ReminderMark.EQUIP, tooltip, flash, java.util.List.of("Switch to " + name + "."));
+		return new Shown(ReminderMark.EQUIP, tooltip, flash, List.of("Switch to " + name + "."));
 	}
 
 	/**
@@ -374,12 +376,6 @@ public class BoltSwitchReminder
 		return found;
 	}
 
-	private NPC target()
-	{
-		Player player = client.getLocalPlayer();
-		Actor target = player == null ? null : player.getInteracting();
-		return target instanceof NPC ? (NPC) target : null;
-	}
 
 	/**
 	 * The target's HP from its health bar. Before its health bar has shown, it's at full health.

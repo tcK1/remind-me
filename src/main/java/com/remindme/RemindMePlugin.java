@@ -12,7 +12,6 @@ import com.remindme.spell.DeathChargeReminder;
 import com.remindme.spell.MagicImbueReminder;
 import com.remindme.spell.MarkOfDarknessReminder;
 import com.remindme.spell.ShadowVeilReminder;
-import com.remindme.spell.SpellReminder;
 import com.remindme.spell.VengeanceReminder;
 import com.remindme.spell.WardOfArceuusReminder;
 import com.remindme.status.StatusReminder;
@@ -87,9 +86,6 @@ public class RemindMePlugin extends Plugin
 	@Inject
 	private DeathChargeReminder deathChargeReminder;
 
-	// In the config panel's order, which is also their order in the grouped overlay.
-	private List<SpellReminder> spellReminders;
-
 	@Inject
 	private BoostReminder boostReminder;
 
@@ -118,102 +114,59 @@ public class RemindMePlugin extends Plugin
 	@Inject
 	private SlayerReminder slayerReminder;
 
+	// What the reminders rely on, kept up to date from game events.
+	private List<Object> trackers;
+
+	// In the config panel's order, which is also their order in the grouped overlay. The Ward of Arceuus
+	// reminder comes before the corruption one, which uses what the Ward's tracked this tick.
+	private List<Reminder> reminders;
+
 	@Override
 	protected void startUp()
 	{
-		combatTracker.reset();
-		eventBus.register(combatTracker);
-		eventBus.register(bankTracker);
-		combatStyleTracker.reset();
-		eventBus.register(combatStyleTracker);
-		spellCastTracker.reset();
-		eventBus.register(spellCastTracker);
-		questTracker.reset();
-		statusTracker.reset();
-		eventBus.register(statusTracker);
-		activityTracker.reset();
-		eventBus.register(activityTracker);
+		resetTrackers();
+		trackers = List.of(combatTracker, bankTracker, combatStyleTracker, spellCastTracker, statusTracker,
+			activityTracker);
+		trackers.forEach(eventBus::register);
 		clientThread.invoke(bankTracker::scanScene);
+
 		displayFactory.startUp(this);
-		spellReminders = List.of(chargeReminder, vengeanceReminder, magicImbueReminder, shadowVeilReminder,
-			markOfDarknessReminder, wardOfArceuusReminder, thrallReminder, deathChargeReminder);
-		for (SpellReminder reminder : spellReminders)
+		reminders = List.of(chargeReminder, vengeanceReminder, magicImbueReminder, shadowVeilReminder,
+			markOfDarknessReminder, wardOfArceuusReminder, thrallReminder, deathChargeReminder,
+			boostReminder, skillingBoostReminder, statusReminder, corruptionReminder,
+			equipmentReminder, boltSwitchReminder, slayerReminder);
+		for (Reminder reminder : reminders)
 		{
 			reminder.startUp(this);
-			// Some track game events, e.g. chat messages.
+			// Some track game events, e.g. chat messages or monsters spawning.
 			eventBus.register(reminder);
 		}
-		boostReminder.startUp(this);
-		skillingBoostReminder.startUp(this);
-		// Tracks experience drops.
-		eventBus.register(skillingBoostReminder);
-		statusReminder.startUp(this);
-		corruptionReminder.startUp(this);
-		equipmentReminder.startUp(this);
-		// Remembers what's in the bank.
-		eventBus.register(equipmentReminder);
-		boltSwitchReminder.startUp(this);
-		// Tracks the player's hits on their target.
-		eventBus.register(boltSwitchReminder);
-		slayerReminder.startUp(this);
-		// Tracks the monsters around.
-		eventBus.register(slayerReminder);
 		clientThread.invoke(slayerReminder::scanScene);
 	}
 
 	@Override
 	protected void shutDown()
 	{
-		eventBus.unregister(combatTracker);
-		eventBus.unregister(bankTracker);
-		eventBus.unregister(combatStyleTracker);
-		eventBus.unregister(spellCastTracker);
+		trackers.forEach(eventBus::unregister);
 		clientThread.invoke(bankTracker::clear);
-		for (SpellReminder reminder : spellReminders)
+		for (Reminder reminder : reminders)
 		{
 			eventBus.unregister(reminder);
 			reminder.shutDown();
 		}
-		boostReminder.shutDown();
-		eventBus.unregister(skillingBoostReminder);
-		skillingBoostReminder.shutDown();
-		eventBus.unregister(statusTracker);
-		statusReminder.shutDown();
-		corruptionReminder.shutDown();
-		eventBus.unregister(activityTracker);
-		eventBus.unregister(equipmentReminder);
-		equipmentReminder.shutDown();
-		eventBus.unregister(boltSwitchReminder);
-		boltSwitchReminder.shutDown();
-		eventBus.unregister(slayerReminder);
-		slayerReminder.shutDown();
 		displayFactory.shutDown();
 	}
 
 	@Subscribe
 	public void onGameTick(GameTick event)
 	{
-		spellReminders.forEach(SpellReminder::update);
-		boostReminder.update();
-		skillingBoostReminder.update();
-		statusReminder.update();
-		corruptionReminder.update();
-		equipmentReminder.update();
-		boltSwitchReminder.update();
-		slayerReminder.update();
+		reminders.forEach(Reminder::update);
 	}
 
 	@Subscribe
 	public void onClientTick(ClientTick event)
 	{
-		spellReminders.forEach(SpellReminder::animate);
-		boostReminder.animate();
-		skillingBoostReminder.animate();
-		statusReminder.animate();
-		corruptionReminder.animate();
-		equipmentReminder.animate();
-		boltSwitchReminder.animate();
-		slayerReminder.animate();
+		reminders.forEach(Reminder::animate);
 	}
 
 	@Subscribe
@@ -221,23 +174,19 @@ public class RemindMePlugin extends Plugin
 	{
 		if (event.getGameState() != GameState.LOGGED_IN && event.getGameState() != GameState.LOADING)
 		{
-			combatTracker.reset();
-			combatStyleTracker.reset();
-			spellCastTracker.reset();
-			questTracker.reset();
-			statusTracker.reset();
-			activityTracker.reset();
-			spellReminders.forEach(SpellReminder::hide);
-			boostReminder.hide();
-			skillingBoostReminder.hide();
-			skillingBoostReminder.reset();
-			statusReminder.hide();
-			corruptionReminder.hide();
-			equipmentReminder.hide();
-			boltSwitchReminder.hide();
-			slayerReminder.hide();
-			slayerReminder.reset();
+			resetTrackers();
+			reminders.forEach(Reminder::hide);
 		}
+	}
+
+	private void resetTrackers()
+	{
+		combatTracker.reset();
+		combatStyleTracker.reset();
+		spellCastTracker.reset();
+		questTracker.reset();
+		statusTracker.reset();
+		activityTracker.reset();
 	}
 
 	@Provides
