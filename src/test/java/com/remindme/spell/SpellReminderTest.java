@@ -125,6 +125,26 @@ public class SpellReminderTest
 	}
 
 	@Test
+	public void gameIconIsCentredOnASpellSlotSizedPicture()
+	{
+		BufferedImage sprite = new BufferedImage(16, 18, BufferedImage.TYPE_INT_ARGB);
+		sprite.setRGB(0, 0, 0xFFFF0000);
+		BufferedImage padded = SpellReminder.padToSpellSlot(sprite);
+		assertEquals(24, padded.getWidth());
+		assertEquals(24, padded.getHeight());
+		assertEquals(0xFFFF0000, padded.getRGB(4, 3));
+		assertEquals(0, padded.getRGB(0, 0));
+	}
+
+	@Test
+	public void bigGameIconIsNotCropped()
+	{
+		BufferedImage padded = SpellReminder.padToSpellSlot(new BufferedImage(30, 20, BufferedImage.TYPE_INT_ARGB));
+		assertEquals(30, padded.getWidth());
+		assertEquals(24, padded.getHeight());
+	}
+
+	@Test
 	public void shutDownStopsUpdating()
 	{
 		reminder.shutDown();

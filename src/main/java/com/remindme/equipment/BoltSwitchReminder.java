@@ -150,7 +150,7 @@ public class BoltSwitchReminder implements Reminder
 		if (config.editMode())
 		{
 			setIcon(ItemID.XBOWS_CROSSBOW_BOLTS_ADAMANTITE_TIPPED_RUBY_ENCHANTED);
-			display.show(new Shown(ReminderMark.EQUIP, "Ruby/Diamond bolts switch reminder (edit mode)", flash));
+			display.show(new Shown(ReminderMark.SWAP, "Ruby/Diamond bolts switch reminder (edit mode)", flash));
 			return;
 		}
 
@@ -266,7 +266,7 @@ public class BoltSwitchReminder implements Reminder
 		String tooltip = "Switch to " + name
 			+ "</br>Target HP: about " + targetHp
 			+ "</br>Damage per shot: ruby " + format(rubyDamage) + ", diamond " + format(diamondDamage);
-		return new Shown(ReminderMark.EQUIP, tooltip, flash, List.of("Switch to " + name + "."));
+		return new Shown(ReminderMark.SWAP, tooltip, flash, List.of("Switch to " + name + "."));
 	}
 
 	/**

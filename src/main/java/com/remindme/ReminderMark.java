@@ -22,7 +22,17 @@ public enum ReminderMark
 	/** Orange "!": jewellery to put on. */
 	EQUIP(new Color(255, 140, 0), false),
 	/** Green "^": a boost to use. */
-	BOOST(Color.GREEN, true);
+	BOOST(Color.GREEN, true),
+	/** Orange swap arrows: equipment to switch for another. */
+	SWAP(EQUIP.color, false, new String[]{
+		"..########",
+		"..#.......",
+		"#####..#..",
+		".###..###.",
+		"..#..#####",
+		".......#..",
+		"########..",
+	});
 
 	static final int OUTLINE = 1;
 	private static final String EXCLAMATION = "!";
@@ -30,6 +40,13 @@ public enum ReminderMark
 	@Getter
 	private final Color color;
 	private final boolean arrow;
+	// Pixel art drawn in units like the "^", one string per row with "#" filled, or null for none.
+	private final String[] pixels;
+
+	ReminderMark(Color color, boolean arrow)
+	{
+		this(color, arrow, null);
+	}
 
 	/**
 	 * Draws the mark with its bottom-left corner (outline included) at {@code x}, {@code bottom},
@@ -40,6 +57,11 @@ public enum ReminderMark
 		if (arrow)
 		{
 			drawArrow(graphics, x, bottom);
+			return;
+		}
+		if (pixels != null)
+		{
+			drawPixels(graphics, x, bottom);
 			return;
 		}
 
@@ -82,6 +104,37 @@ public enum ReminderMark
 		fillChevron(graphics, left, top + OUTLINE, unit);
 		graphics.setColor(color);
 		fillChevron(graphics, left, top, unit);
+	}
+
+	private void drawPixels(Graphics2D graphics, int x, int bottom)
+	{
+		int unit = unit(graphics.getFontMetrics());
+		int left = x + OUTLINE;
+		int top = bottom - OUTLINE - pixels.length * unit;
+
+		// Outlined like the "!": the shape shifted one pixel each way, in black, then the shape in colour.
+		graphics.setColor(Color.BLACK);
+		fillPixels(graphics, left - OUTLINE, top, unit);
+		fillPixels(graphics, left + OUTLINE, top, unit);
+		fillPixels(graphics, left, top - OUTLINE, unit);
+		fillPixels(graphics, left, top + OUTLINE, unit);
+		graphics.setColor(color);
+		fillPixels(graphics, left, top, unit);
+	}
+
+	private void fillPixels(Graphics2D graphics, int left, int top, int unit)
+	{
+		for (int row = 0; row < pixels.length; row++)
+		{
+			String line = pixels[row];
+			for (int column = 0; column < line.length(); column++)
+			{
+				if (line.charAt(column) == '#')
+				{
+					graphics.fillRect(left + column * unit, top + row * unit, unit, unit);
+				}
+			}
+		}
 	}
 
 	private static void fillChevron(Graphics2D graphics, int left, int top, int unit)
