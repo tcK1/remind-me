@@ -69,6 +69,7 @@ public class ReminderFixture
 	{
 		ReminderDisplay display = mock(ReminderDisplay.class);
 		doAnswer(call -> shown.put(name, call.getArgument(0))).when(display).show(any());
+		doAnswer(call -> shown.put(name, call.getArgument(0))).when(display).showBesideBank(any());
 		doAnswer(call -> shown.put(name, null)).when(display).hide();
 		doAnswer(call ->
 		{

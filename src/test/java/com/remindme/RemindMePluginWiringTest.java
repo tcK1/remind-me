@@ -44,10 +44,10 @@ import org.mockito.ArgumentCaptor;
 public class RemindMePluginWiringTest
 {
 	// 8 spells, 3 combat and 3 skilling boosts, 4 statuses, corruption, the equipment items, bolts and the
-	// Slayer items, plus the group overlay.
+	// Slayer items, the Time Tracking tabs, plus the group and bank overlays.
 	private static final int OVERLAYS = 8 + 3 + 3 + 4 + 1
 		+ com.remindme.equipment.EquipmentReminderAccess.count() + 1
-		+ com.remindme.slayer.SlayerItemAccess.count() + 1;
+		+ com.remindme.slayer.SlayerItemAccess.count() + 10 + 2;
 
 	private final Client client = mock(Client.class);
 	private final EventBus eventBus = mock(EventBus.class);
@@ -96,6 +96,10 @@ public class RemindMePluginWiringTest
 				bind(OverlayManager.class).toInstance(overlayManager);
 				bind(InfoBoxManager.class).toInstance(mock(InfoBoxManager.class));
 				bind(TooltipManager.class).toInstance(mock(TooltipManager.class));
+				bind(net.runelite.client.plugins.PluginManager.class)
+					.toInstance(mock(net.runelite.client.plugins.PluginManager.class));
+				bind(net.runelite.client.plugins.timetracking.TimeTrackingConfig.class)
+					.toInstance(mock(net.runelite.client.plugins.timetracking.TimeTrackingConfig.class));
 			}
 		});
 		plugin = injector.getInstance(RemindMePlugin.class);
@@ -107,8 +111,8 @@ public class RemindMePluginWiringTest
 		plugin.startUp();
 		ArgumentCaptor<Overlay> added = ArgumentCaptor.forClass(Overlay.class);
 		verify(overlayManager, times(OVERLAYS)).add(added.capture());
-		// 6 trackers and 15 reminders.
-		verify(eventBus, times(21)).register(any(Object.class));
+		// 7 trackers and 16 reminders.
+		verify(eventBus, times(23)).register(any(Object.class));
 
 		for (int i = 0; i < 3; i++)
 		{
@@ -121,7 +125,7 @@ public class RemindMePluginWiringTest
 		plugin.onGameTick(new GameTick());
 
 		plugin.shutDown();
-		verify(eventBus, times(21)).unregister(any(Object.class));
+		verify(eventBus, times(23)).unregister(any(Object.class));
 		verify(overlayManager, times(OVERLAYS)).remove(any(Overlay.class));
 		for (Overlay overlay : added.getAllValues())
 		{

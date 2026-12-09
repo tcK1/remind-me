@@ -50,6 +50,15 @@ for gargoyles or **earmuffs** for banshees. An orange ! means the item is in
 your inventory to equip; a red ! means you don't have it. **Show when** picks
 whether they show near the monster, for your current task, or both.
 
+## Time Tracking
+
+A yellow ! when RuneLite's **Time Tracking** plugin says your **bird houses**
+or a kind of farming patch, such as **herbs** or **trees**, are ready. They
+need Time Tracking on, since it records your patches when you see them.
+
+**Bank interface only**, on by default, shows them only while the bank is
+open, on its right side. You still get notified as soon as something's ready.
+
 ## Display
 
 - **Style**: an infobox, one grouped overlay, or one overlay per reminder.

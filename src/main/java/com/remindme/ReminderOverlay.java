@@ -48,6 +48,9 @@ public class ReminderOverlay extends Overlay
 	// Drawn by the group overlay instead of on its own.
 	@Setter
 	private boolean grouped;
+	// Drawn beside the bank by the bank overlay instead, which wins over grouped.
+	@Setter
+	private boolean besideBank;
 
 	/**
 	 * @param name unique per reminder, it's where RuneLite saves the overlay's position
@@ -73,7 +76,7 @@ public class ReminderOverlay extends Overlay
 	@Override
 	public Dimension render(Graphics2D graphics)
 	{
-		if (grouped || !isShowing())
+		if (grouped || besideBank || !isShowing())
 		{
 			return null;
 		}
@@ -94,7 +97,12 @@ public class ReminderOverlay extends Overlay
 
 	boolean isShowingInGroup()
 	{
-		return grouped && isShowing();
+		return grouped && !besideBank && isShowing();
+	}
+
+	boolean isShowingBesideBank()
+	{
+		return besideBank && isShowing();
 	}
 
 	String getTooltip()
