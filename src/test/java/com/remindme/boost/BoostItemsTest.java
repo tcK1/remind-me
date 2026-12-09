@@ -35,4 +35,22 @@ public class BoostItemsTest
 		String list = description.substring(description.indexOf(LIST_START) + LIST_START.length());
 		return new HashSet<>(Arrays.asList(list.split("<br>")));
 	}
+
+	@Test
+	public void baseNameDropsDoseSuffix()
+	{
+		assertEquals("Super combat potion", BoostItems.baseName("Super combat potion(4)"));
+		assertEquals("Overload (+)", BoostItems.baseName("Overload (+)(2)"));
+		assertEquals("Smelling salts", BoostItems.baseName("Smelling salts (2)"));
+		assertEquals("Imbued heart", BoostItems.baseName("Imbued heart"));
+	}
+
+	@Test
+	public void boostsMatchSkills()
+	{
+		org.junit.Assert.assertTrue(BoostItems.boosts("Super combat potion", Skill.STRENGTH));
+		org.junit.Assert.assertFalse(BoostItems.boosts("Super combat potion", Skill.RANGED));
+		org.junit.Assert.assertTrue(BoostItems.boosts("Imbued heart", Skill.MAGIC));
+		org.junit.Assert.assertFalse(BoostItems.boosts("Super combat potion", Skill.MINING));
+	}
 }

@@ -3,6 +3,7 @@ package com.remindme;
 import java.awt.image.BufferedImage;
 import java.util.List;
 import lombok.AllArgsConstructor;
+import lombok.Getter;
 import net.runelite.api.Client;
 import net.runelite.client.config.RuneLiteConfig;
 import net.runelite.client.plugins.Plugin;
@@ -148,6 +149,7 @@ public class ReminderDisplay
 	 * {@code details} carries extra lines for the notification text.
 	 */
 	@AllArgsConstructor
+	@Getter
 	public static class Shown
 	{
 		final ReminderMark mark;
