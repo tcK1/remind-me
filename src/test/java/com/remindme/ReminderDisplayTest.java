@@ -33,6 +33,7 @@ public class ReminderDisplayTest
 	private InfoBoxManager infoBoxManager;
 	private OverlayManager overlayManager;
 	private ReminderGroupOverlay groupOverlay;
+	private ReminderBankOverlay bankOverlay;
 	private FlashAnimation flashAnimation;
 	private ReminderDisplay display;
 	private ReminderOverlay overlay;
@@ -46,13 +47,39 @@ public class ReminderDisplayTest
 		infoBoxManager = mock(InfoBoxManager.class);
 		overlayManager = mock(OverlayManager.class);
 		groupOverlay = mock(ReminderGroupOverlay.class);
+		bankOverlay = mock(ReminderBankOverlay.class);
 		flashAnimation = mock(FlashAnimation.class);
 		display = new ReminderDisplay(mock(Plugin.class), "remindMeTest", mock(Client.class), config, runeLiteConfig,
-			infoBoxManager, overlayManager, mock(TooltipManager.class), flashAnimation, groupOverlay);
+			infoBoxManager, overlayManager, mock(TooltipManager.class), flashAnimation, groupOverlay, bankOverlay);
 		ArgumentCaptor<ReminderOverlay> added = ArgumentCaptor.forClass(ReminderOverlay.class);
 		verify(overlayManager).add(added.capture());
 		overlay = added.getValue();
 		verify(groupOverlay).addMember(overlay);
+		verify(bankOverlay).addMember(overlay);
+	}
+
+	@Test
+	public void besideTheBankWhateverTheMode()
+	{
+		mode(DisplayMode.INFOBOX);
+		display.setIcon(new BufferedImage(10, 10, BufferedImage.TYPE_INT_ARGB));
+		display.showBesideBank(SHOWN);
+		verify(infoBoxManager, never()).addInfoBox(any());
+		assertTrue(overlay.isShowingBesideBank());
+		assertFalse(overlay.isShowingInGroup());
+
+		// Back to where the mode says.
+		mode(DisplayMode.GROUPED_OVERLAY);
+		display.show(SHOWN);
+		assertFalse(overlay.isShowingBesideBank());
+		assertTrue(overlay.isShowingInGroup());
+	}
+
+	@Test
+	public void shutDownLeavesTheBankOverlay()
+	{
+		display.shutDown();
+		verify(bankOverlay).removeMember(overlay);
 	}
 
 	private void mode(DisplayMode mode)

@@ -24,6 +24,7 @@ public class ReminderDisplay
 	private final ReminderInfoBox infoBox;
 	private final ReminderOverlay overlay;
 	private final ReminderGroupOverlay groupOverlay;
+	private final ReminderBankOverlay bankOverlay;
 
 	private boolean infoBoxFlash;
 
@@ -34,7 +35,7 @@ public class ReminderDisplay
 	 */
 	public ReminderDisplay(Plugin plugin, String overlayName, Client client, RemindMeConfig config,
 		RuneLiteConfig runeLiteConfig, InfoBoxManager infoBoxManager, OverlayManager overlayManager, TooltipManager tooltipManager,
-		FlashAnimation flashAnimation, ReminderGroupOverlay groupOverlay)
+		FlashAnimation flashAnimation, ReminderGroupOverlay groupOverlay, ReminderBankOverlay bankOverlay)
 	{
 		this.infoBoxManager = infoBoxManager;
 		this.overlayManager = overlayManager;
@@ -47,6 +48,8 @@ public class ReminderDisplay
 		overlayManager.add(overlay);
 		this.groupOverlay = groupOverlay;
 		groupOverlay.addMember(overlay);
+		this.bankOverlay = bankOverlay;
+		bankOverlay.addMember(overlay);
 	}
 
 	public void shutDown()
@@ -54,6 +57,7 @@ public class ReminderDisplay
 		hide();
 		overlayManager.remove(overlay);
 		groupOverlay.removeMember(overlay);
+		bankOverlay.removeMember(overlay);
 	}
 
 	public void setIcon(BufferedImage icon)
@@ -78,8 +82,20 @@ public class ReminderDisplay
 		DisplayMode mode = config.displayMode();
 		boolean asInfoBox = mode == DisplayMode.INFOBOX;
 		showInInfoBox(asInfoBox ? shown : null);
+		overlay.setBesideBank(false);
 		overlay.setGrouped(mode == DisplayMode.GROUPED_OVERLAY);
 		showInOverlay(asInfoBox ? null : shown);
+	}
+
+	/**
+	 * Shows {@code shown} (or nothing, when null) beside the bank interface, while it's open, whatever the
+	 * configured display mode.
+	 */
+	public void showBesideBank(Shown shown)
+	{
+		showInInfoBox(null);
+		overlay.setBesideBank(true);
+		showInOverlay(shown);
 	}
 
 
