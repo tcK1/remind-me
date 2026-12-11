@@ -16,6 +16,80 @@ public interface RemindMeConfig extends Config
 {
 	String GROUP = "remindme";
 
+	// Section hover text: RuneLite shows "<name>:<br><description>" as HTML, so <br> makes lines.
+	// BoostItemsTest checks these lists match what's detected.
+	String MELEE_BOOSTS_DESCRIPTION = "Reminder to boost Attack, Strength and Defence when fighting with melee<br><br>Detected boosts:<br>"
+		+ "Attack mix<br>"
+		+ "Attack potion<br>"
+		+ "Black warlock mix<br>"
+		+ "Combat mix<br>"
+		+ "Combat potion<br>"
+		+ "Defence mix<br>"
+		+ "Defence potion<br>"
+		+ "Divine super attack potion<br>"
+		+ "Divine super combat potion<br>"
+		+ "Divine super defence potion<br>"
+		+ "Divine super strength potion<br>"
+		+ "Elder (+)<br>"
+		+ "Elder (-)<br>"
+		+ "Elder potion<br>"
+		+ "Moonlight potion<br>"
+		+ "Overload<br>"
+		+ "Overload (+)<br>"
+		+ "Overload (-)<br>"
+		+ "Ruby harvest mix<br>"
+		+ "Sapphire glacialis mix<br>"
+		+ "Smelling salts<br>"
+		+ "Strength mix<br>"
+		+ "Strength potion<br>"
+		+ "Super attack<br>"
+		+ "Super combat potion<br>"
+		+ "Super def. mix<br>"
+		+ "Super defence<br>"
+		+ "Super str. mix<br>"
+		+ "Super strength<br>"
+		+ "Superattack mix<br>"
+		+ "Zamorak brew<br>"
+		+ "Zamorak mix";
+	String RANGED_BOOSTS_DESCRIPTION = "Reminder to boost Ranged when fighting with ranged<br><br>Detected boosts:<br>"
+		+ "Armadyl brew<br>"
+		+ "Bastion potion<br>"
+		+ "Divine bastion potion<br>"
+		+ "Divine ranging potion<br>"
+		+ "Overload<br>"
+		+ "Overload (+)<br>"
+		+ "Overload (-)<br>"
+		+ "Potion of power<br>"
+		+ "Ranging mix<br>"
+		+ "Ranging potion<br>"
+		+ "Smelling salts<br>"
+		+ "Super ranging<br>"
+		+ "Twisted (+)<br>"
+		+ "Twisted (-)<br>"
+		+ "Twisted potion";
+	String MAGIC_BOOSTS_DESCRIPTION = "Reminder to boost Magic when fighting with magic<br><br>Detected boosts:<br>"
+		+ "Ancient brew<br>"
+		+ "Ancient mix<br>"
+		+ "Battlemage potion<br>"
+		+ "Divine battlemage potion<br>"
+		+ "Divine magic potion<br>"
+		+ "Forgotten brew<br>"
+		+ "Imbued heart<br>"
+		+ "Kodai (+)<br>"
+		+ "Kodai (-)<br>"
+		+ "Kodai potion<br>"
+		+ "Magic essence<br>"
+		+ "Magic essence mix<br>"
+		+ "Magic mix<br>"
+		+ "Magic potion<br>"
+		+ "Overload<br>"
+		+ "Overload (+)<br>"
+		+ "Overload (-)<br>"
+		+ "Potion of power<br>"
+		+ "Saturated heart<br>"
+		+ "Smelling salts<br>"
+		+ "Super magic potion";
+
 	@ConfigItem(
 		keyName = "editMode",
 		name = "Edit mode",
@@ -166,6 +240,8 @@ public interface RemindMeConfig extends Config
 	String HEADER_START = "<html><div style='text-align:center;font-weight:bold;width:"
 		+ HEADER_WIDTH * 10 / 13 + "px'>";
 	String HEADER_END = "</div></html>";
+	// A smaller heading inside a header's list, e.g. "Combat" under BOOSTS.
+	String SUBHEADER_START = "<html><div style='text-align:center;width:" + HEADER_WIDTH * 10 / 13 + "px'>";
 
 	@ConfigItem(
 		keyName = "spellsHeader",
@@ -652,5 +728,413 @@ public interface RemindMeConfig extends Config
 	default int deathChargeSpecThreshold()
 	{
 		return 85;
+	}
+
+	@ConfigItem(
+		keyName = "boostsHeader",
+		name = HEADER_START + "BOOSTS" + HEADER_END,
+		description = "",
+		position = 17
+	)
+	default void boostsHeader()
+	{
+	}
+
+	@ConfigItem(
+		keyName = "combatBoostsSubheader",
+		name = SUBHEADER_START + "Combat" + HEADER_END,
+		description = "",
+		position = 18
+	)
+	default void combatBoostsSubheader()
+	{
+	}
+
+	@ConfigSection(
+		name = "Melee",
+		description = MELEE_BOOSTS_DESCRIPTION,
+		position = 19,
+		closedByDefault = true
+	)
+	String meleeSection = "melee";
+
+	@ConfigItem(
+		keyName = "meleeBoostEnabled",
+		name = "Boost reminder",
+		description = "In combat with melee, show a green ^ when a boost has run out and you have a potion for it",
+		section = meleeSection,
+		position = 0
+	)
+	default boolean meleeBoostEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "meleeBoostFlashOverride",
+		name = "Flash boost reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = meleeSection,
+		position = 1
+	)
+	default ReminderOverride meleeBoostFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "meleeBoostNotify",
+		name = "Notify boost reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = meleeSection,
+		position = 2
+	)
+	default ReminderOverride meleeBoostNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "meleeBoostThreshold",
+		name = "Remind at boost",
+		description = "Remind when the boost is this many levels or fewer. 0 means once the boost has run out",
+		section = meleeSection,
+		position = 3
+	)
+	@Range(max = 30)
+	default int meleeBoostThreshold()
+	{
+		return 0;
+	}
+
+	@ConfigItem(
+		keyName = "meleeBoostAttack",
+		name = "Attack",
+		description = "Remind about Attack boosts",
+		section = meleeSection,
+		position = 4
+	)
+	default boolean meleeBoostAttack()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "meleeBoostStrength",
+		name = "Strength",
+		description = "Remind about Strength boosts",
+		section = meleeSection,
+		position = 5
+	)
+	default boolean meleeBoostStrength()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "meleeBoostDefence",
+		name = "Defence",
+		description = "Remind about Defence boosts",
+		section = meleeSection,
+		position = 6
+	)
+	default boolean meleeBoostDefence()
+	{
+		return false;
+	}
+
+	@ConfigSection(
+		name = "Ranged",
+		description = RANGED_BOOSTS_DESCRIPTION,
+		position = 20,
+		closedByDefault = true
+	)
+	String rangedSection = "ranged";
+
+	@ConfigItem(
+		keyName = "rangedBoostEnabled",
+		name = "Boost reminder",
+		description = "In combat with ranged, show a green ^ when a boost has run out and you have a potion for it",
+		section = rangedSection,
+		position = 0
+	)
+	default boolean rangedBoostEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "rangedBoostFlashOverride",
+		name = "Flash boost reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = rangedSection,
+		position = 1
+	)
+	default ReminderOverride rangedBoostFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "rangedBoostNotify",
+		name = "Notify boost reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = rangedSection,
+		position = 2
+	)
+	default ReminderOverride rangedBoostNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "rangedBoostThreshold",
+		name = "Remind at boost",
+		description = "Remind when the boost is this many levels or fewer. 0 means once the boost has run out",
+		section = rangedSection,
+		position = 3
+	)
+	@Range(max = 30)
+	default int rangedBoostThreshold()
+	{
+		return 0;
+	}
+
+	@ConfigSection(
+		name = "Magic",
+		description = MAGIC_BOOSTS_DESCRIPTION,
+		position = 21,
+		closedByDefault = true
+	)
+	String magicSection = "magic";
+
+	@ConfigItem(
+		keyName = "magicBoostEnabled",
+		name = "Boost reminder",
+		description = "In combat with magic, show a green ^ when a boost has run out and you have a potion for it",
+		section = magicSection,
+		position = 0
+	)
+	default boolean magicBoostEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "magicBoostFlashOverride",
+		name = "Flash boost reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = magicSection,
+		position = 1
+	)
+	default ReminderOverride magicBoostFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "magicBoostNotify",
+		name = "Notify boost reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = magicSection,
+		position = 2
+	)
+	default ReminderOverride magicBoostNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "magicBoostThreshold",
+		name = "Remind at boost",
+		description = "Remind when the boost is this many levels or fewer. 0 means once the boost has run out",
+		section = magicSection,
+		position = 3
+	)
+	@Range(max = 30)
+	default int magicBoostThreshold()
+	{
+		return 0;
+	}
+
+	@ConfigItem(
+		keyName = "skillingBoostsSubheader",
+		name = SUBHEADER_START + "Skilling" + HEADER_END,
+		description = "",
+		position = 22
+	)
+	default void skillingBoostsSubheader()
+	{
+	}
+
+	@ConfigSection(
+		name = "Mining",
+		description = "Reminder to boost Mining with Rock Knocker, the tool's special attack (+3)<br><br>Training Mining,<br>with full special attack energy<br>and a dragon, infernal, crystal or 3rd Age pickaxe worn, or in the inventory with the levels to wield it",
+		position = 23,
+		closedByDefault = true
+	)
+	String miningSection = "mining";
+
+	@ConfigItem(
+		keyName = "miningBoostEnabled",
+		name = "Boost reminder",
+		description = "Training Mining, with full special attack energy and a dragon, infernal, crystal or 3rd Age pickaxe worn, or in the inventory with the levels to wield it, show a green ^ when the boost has run out",
+		section = miningSection,
+		position = 0
+	)
+	default boolean miningBoostEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "miningBoostFlashOverride",
+		name = "Flash boost reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = miningSection,
+		position = 1
+	)
+	default ReminderOverride miningBoostFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "miningBoostNotify",
+		name = "Notify boost reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = miningSection,
+		position = 2
+	)
+	default ReminderOverride miningBoostNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "miningBoostThreshold",
+		name = "Remind at boost",
+		description = "Remind when the boost is this many levels or fewer. 0 means once the boost has run out",
+		section = miningSection,
+		position = 3
+	)
+	@Range(max = 2)
+	default int miningBoostThreshold()
+	{
+		return 0;
+	}
+
+	@ConfigSection(
+		name = "Woodcutting",
+		description = "Reminder to boost Woodcutting with Lumber Up, the tool's special attack (+3)<br><br>Training Woodcutting,<br>with full special attack energy<br>and a dragon, infernal, crystal or 3rd Age axe or felling axe worn, or in the inventory with the levels to wield it",
+		position = 24,
+		closedByDefault = true
+	)
+	String woodcuttingSection = "woodcutting";
+
+	@ConfigItem(
+		keyName = "woodcuttingBoostEnabled",
+		name = "Boost reminder",
+		description = "Training Woodcutting, with full special attack energy and a dragon, infernal, crystal or 3rd Age axe or felling axe worn, or in the inventory with the levels to wield it, show a green ^ when the boost has run out",
+		section = woodcuttingSection,
+		position = 0
+	)
+	default boolean woodcuttingBoostEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "woodcuttingBoostFlashOverride",
+		name = "Flash boost reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = woodcuttingSection,
+		position = 1
+	)
+	default ReminderOverride woodcuttingBoostFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "woodcuttingBoostNotify",
+		name = "Notify boost reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = woodcuttingSection,
+		position = 2
+	)
+	default ReminderOverride woodcuttingBoostNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "woodcuttingBoostThreshold",
+		name = "Remind at boost",
+		description = "Remind when the boost is this many levels or fewer. 0 means once the boost has run out",
+		section = woodcuttingSection,
+		position = 3
+	)
+	@Range(max = 2)
+	default int woodcuttingBoostThreshold()
+	{
+		return 0;
+	}
+
+	@ConfigSection(
+		name = "Fishing",
+		description = "Reminder to boost Fishing with Fishstabber, the tool's special attack (+3)<br><br>Training Fishing,<br>with full special attack energy<br>and a dragon, infernal or crystal harpoon worn, or in the inventory with the levels to wield it",
+		position = 25,
+		closedByDefault = true
+	)
+	String fishingSection = "fishing";
+
+	@ConfigItem(
+		keyName = "fishingBoostEnabled",
+		name = "Boost reminder",
+		description = "Training Fishing, with full special attack energy and a dragon, infernal or crystal harpoon worn, or in the inventory with the levels to wield it, show a green ^ when the boost has run out",
+		section = fishingSection,
+		position = 0
+	)
+	default boolean fishingBoostEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "fishingBoostFlashOverride",
+		name = "Flash boost reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = fishingSection,
+		position = 1
+	)
+	default ReminderOverride fishingBoostFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "fishingBoostNotify",
+		name = "Notify boost reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = fishingSection,
+		position = 2
+	)
+	default ReminderOverride fishingBoostNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "fishingBoostThreshold",
+		name = "Remind at boost",
+		description = "Remind when the boost is this many levels or fewer. 0 means once the boost has run out",
+		section = fishingSection,
+		position = 3
+	)
+	@Range(max = 2)
+	default int fishingBoostThreshold()
+	{
+		return 0;
 	}
 }

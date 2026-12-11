@@ -1,5 +1,7 @@
 package com.remindme;
 
+import com.remindme.boost.BoostReminder;
+import com.remindme.boost.SkillingBoostReminder;
 import com.remindme.spell.ChargeReminder;
 import com.remindme.spell.DeathChargeReminder;
 import com.remindme.spell.MagicImbueReminder;
@@ -24,8 +26,8 @@ import net.runelite.client.plugins.PluginDescriptor;
 
 @PluginDescriptor(
 	name = "Remind Me",
-	description = "Reminders for things you keep forgetting, like casting thralls or Vengeance",
-	tags = {"reminder", "hint", "thrall", "vengeance", "death charge", "spell", "remind me"}
+	description = "Reminders for things you keep forgetting, like casting thralls or Vengeance, or drinking boost potions",
+	tags = {"reminder", "hint", "thrall", "vengeance", "death charge", "spell", "potion", "boost", "special attack", "mining", "woodcutting", "fishing", "remind me"}
 )
 public class RemindMePlugin extends Plugin
 {
@@ -77,6 +79,12 @@ public class RemindMePlugin extends Plugin
 	@Inject
 	private DeathChargeReminder deathChargeReminder;
 
+	@Inject
+	private BoostReminder boostReminder;
+
+	@Inject
+	private SkillingBoostReminder skillingBoostReminder;
+
 	// What the reminders rely on, kept up to date from game events.
 	private List<Object> trackers;
 
@@ -93,7 +101,8 @@ public class RemindMePlugin extends Plugin
 
 		displayFactory.startUp(this);
 		reminders = List.of(chargeReminder, vengeanceReminder, magicImbueReminder, shadowVeilReminder,
-			markOfDarknessReminder, wardOfArceuusReminder, thrallReminder, deathChargeReminder);
+			markOfDarknessReminder, wardOfArceuusReminder, thrallReminder, deathChargeReminder,
+			boostReminder, skillingBoostReminder);
 		for (Reminder reminder : reminders)
 		{
 			reminder.startUp(this);

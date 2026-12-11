@@ -29,7 +29,7 @@ dependencies {
 }
 
 group = 'com.remindme'
-version = '0.0.0-beta.1'
+version = '0.0.0-beta.2'
 
 tasks.withType(JavaCompile).configureEach {
 	options.encoding = 'UTF-8'

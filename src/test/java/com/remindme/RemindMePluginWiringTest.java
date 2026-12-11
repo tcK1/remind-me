@@ -42,8 +42,8 @@ import org.mockito.ArgumentCaptor;
  */
 public class RemindMePluginWiringTest
 {
-	// 8 spells, plus the group overlay.
-	private static final int OVERLAYS = 8 + 1;
+	// 8 spells, 3 combat and 3 skilling boosts, plus the group overlay.
+	private static final int OVERLAYS = 8 + 3 + 3 + 1;
 
 	private final Client client = mock(Client.class);
 	private final EventBus eventBus = mock(EventBus.class);
@@ -102,8 +102,8 @@ public class RemindMePluginWiringTest
 		plugin.startUp();
 		ArgumentCaptor<Overlay> added = ArgumentCaptor.forClass(Overlay.class);
 		verify(overlayManager, times(OVERLAYS)).add(added.capture());
-		// 4 trackers and 8 reminders.
-		verify(eventBus, times(12)).register(any(Object.class));
+		// 4 trackers and 10 reminders.
+		verify(eventBus, times(14)).register(any(Object.class));
 
 		for (int i = 0; i < 3; i++)
 		{
@@ -116,7 +116,7 @@ public class RemindMePluginWiringTest
 		plugin.onGameTick(new GameTick());
 
 		plugin.shutDown();
-		verify(eventBus, times(12)).unregister(any(Object.class));
+		verify(eventBus, times(14)).unregister(any(Object.class));
 		verify(overlayManager, times(OVERLAYS)).remove(any(Overlay.class));
 		for (Overlay overlay : added.getAllValues())
 		{

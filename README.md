@@ -1,8 +1,8 @@
 Shows hints to remind you to do things you keep forgetting, like casting
-thralls or Vengeance.
+thralls or Vengeance, or drinking boost potions.
 
 Every reminder and its settings: [Spells](docs/spells.md) ·
-[Display](docs/display.md)
+[Boosts](docs/boosts.md) · [Display](docs/display.md)
 
 ## Spells
 
@@ -17,6 +17,16 @@ A red ! near a bank means you're missing something a spell needs, such as the
 runes or the Book of the Dead. Hover it to see what.
 
 [All spell reminders](docs/spells.md)
+
+## Boosts
+
+A green ^ when a boost has run out and you have something to restore it:
+
+- **Combat**: a potion, brew or other boost for the style you're fighting with.
+- **Skilling**: a dragon pickaxe, axe or harpoon special attack while you mine,
+  chop or fish.
+
+[All boost reminders](docs/boosts.md)
 
 ## Display
 
