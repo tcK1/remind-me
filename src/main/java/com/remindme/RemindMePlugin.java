@@ -6,12 +6,15 @@ import com.remindme.equipment.ActivityTracker;
 import com.remindme.equipment.BoltSwitchReminder;
 import com.remindme.equipment.EquipmentReminder;
 import com.remindme.spell.ChargeReminder;
+import com.remindme.spell.CorruptionReminder;
 import com.remindme.spell.DeathChargeReminder;
 import com.remindme.spell.MagicImbueReminder;
 import com.remindme.spell.MarkOfDarknessReminder;
 import com.remindme.spell.ShadowVeilReminder;
 import com.remindme.spell.VengeanceReminder;
 import com.remindme.spell.WardOfArceuusReminder;
+import com.remindme.status.StatusReminder;
+import com.remindme.status.StatusTracker;
 import com.remindme.thrall.ThrallReminder;
 import com.google.inject.Provides;
 import java.util.List;
@@ -29,8 +32,8 @@ import net.runelite.client.plugins.PluginDescriptor;
 
 @PluginDescriptor(
 	name = "Remind Me",
-	description = "Reminders for things you keep forgetting, like casting thralls or Vengeance, drinking boost potions, or wearing charged jewellery",
-	tags = {"reminder", "hint", "thrall", "vengeance", "death charge", "spell", "potion", "boost", "special attack", "mining", "woodcutting", "fishing", "jewellery", "recoil", "bolts", "remind me"}
+	description = "Reminders for things you keep forgetting, like casting thralls or Vengeance, drinking boost potions, curing poison, or wearing charged jewellery",
+	tags = {"reminder", "hint", "thrall", "vengeance", "death charge", "spell", "potion", "boost", "special attack", "mining", "woodcutting", "fishing", "poison", "venom", "cure", "jewellery", "recoil", "bolts", "remind me"}
 )
 public class RemindMePlugin extends Plugin
 {
@@ -89,6 +92,16 @@ public class RemindMePlugin extends Plugin
 	private SkillingBoostReminder skillingBoostReminder;
 
 	@Inject
+	private StatusTracker statusTracker;
+
+	@Inject
+	private StatusReminder statusReminder;
+
+	// Corruption's cure is a spell, so it's a spell reminder, but it's listed with the statuses.
+	@Inject
+	private CorruptionReminder corruptionReminder;
+
+	@Inject
 	private ActivityTracker activityTracker;
 
 	@Inject
@@ -100,14 +113,15 @@ public class RemindMePlugin extends Plugin
 	// What the reminders rely on, kept up to date from game events.
 	private List<Object> trackers;
 
-	// In the config panel's order, which is also their order in the grouped overlay.
+	// In the config panel's order, which is also their order in the grouped overlay. The Ward of Arceuus
+	// reminder comes before the corruption one, which uses what the Ward's tracked this tick.
 	private List<Reminder> reminders;
 
 	@Override
 	protected void startUp()
 	{
 		resetTrackers();
-		trackers = List.of(combatTracker, bankTracker, combatStyleTracker, spellCastTracker,
+		trackers = List.of(combatTracker, bankTracker, combatStyleTracker, spellCastTracker, statusTracker,
 			activityTracker);
 		trackers.forEach(eventBus::register);
 		clientThread.invoke(bankTracker::scanScene);
@@ -115,7 +129,7 @@ public class RemindMePlugin extends Plugin
 		displayFactory.startUp(this);
 		reminders = List.of(chargeReminder, vengeanceReminder, magicImbueReminder, shadowVeilReminder,
 			markOfDarknessReminder, wardOfArceuusReminder, thrallReminder, deathChargeReminder,
-			boostReminder, skillingBoostReminder,
+			boostReminder, skillingBoostReminder, statusReminder, corruptionReminder,
 			equipmentReminder, boltSwitchReminder);
 		for (Reminder reminder : reminders)
 		{
@@ -166,6 +180,7 @@ public class RemindMePlugin extends Plugin
 		combatStyleTracker.reset();
 		spellCastTracker.reset();
 		questTracker.reset();
+		statusTracker.reset();
 		activityTracker.reset();
 	}
 

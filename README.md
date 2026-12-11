@@ -2,8 +2,8 @@ Shows hints to remind you to do things you keep forgetting, like casting
 thralls or Vengeance, or drinking boost potions.
 
 Every reminder and its settings: [Spells](docs/spells.md) ·
-[Boosts](docs/boosts.md) · [Equipment](docs/equipment.md) ·
-[Display](docs/display.md)
+[Boosts](docs/boosts.md) · [Statuses](docs/statuses.md) ·
+[Equipment](docs/equipment.md) · [Display](docs/display.md)
 
 ## Spells
 
@@ -28,6 +28,13 @@ A green ^ when a boost has run out and you have something to restore it:
   chop or fish.
 
 [All boost reminders](docs/boosts.md)
+
+## Statuses
+
+A light blue ! when you have a status effect and its cure is in your inventory,
+for example an antipoison while you're poisoned or anti-venom while envenomed.
+
+[All status reminders](docs/statuses.md)
 
 ## Equipment
 

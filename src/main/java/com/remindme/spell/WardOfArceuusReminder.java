@@ -67,7 +67,7 @@ public class WardOfArceuusReminder extends SpellReminder
 
 	/**
 	 * Whether the Ward is up or on cooldown, i.e. casting it now isn't possible or isn't needed. Tracked every
-	 * tick even when this reminder is off.
+	 * tick even when this reminder is off, so the corruption reminder can rely on it.
 	 */
 	boolean isUpOrOnCooldown()
 	{

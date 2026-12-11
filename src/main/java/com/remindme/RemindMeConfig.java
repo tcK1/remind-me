@@ -1139,6 +1139,236 @@ public interface RemindMeConfig extends Config
 	}
 
 	@ConfigItem(
+		keyName = "statusesHeader",
+		name = HEADER_START + "STATUSES" + HEADER_END,
+		description = "",
+		position = 26
+	)
+	default void statusesHeader()
+	{
+	}
+
+	@ConfigSection(
+		name = "Poison",
+		description = "Reminder to cure poison<br><br>While poisoned, when you have an antipoison or anti-venom",
+		position = 27,
+		closedByDefault = true
+	)
+	String poisonSection = "poison";
+
+	@ConfigItem(
+		keyName = "poisonCureEnabled",
+		name = "Cure reminder",
+		description = "While poisoned, show the cure with a light blue ! when you have an antipoison or anti-venom",
+		section = poisonSection,
+		position = 0
+	)
+	default boolean poisonCureEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "poisonCureFlashOverride",
+		name = "Flash cure reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = poisonSection,
+		position = 1
+	)
+	default ReminderOverride poisonCureFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "poisonCureNotify",
+		name = "Notify cure reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = poisonSection,
+		position = 2
+	)
+	default ReminderOverride poisonCureNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Venom",
+		description = "Reminder to cure venom<br><br>While envenomed, when you have an anti-venom or strange fruit.<br>Otherwise an antipoison, which turns venom into poison",
+		position = 28,
+		closedByDefault = true
+	)
+	String venomSection = "venom";
+
+	@ConfigItem(
+		keyName = "venomCureEnabled",
+		name = "Cure reminder",
+		description = "While envenomed, show the cure with a light blue ! when you have an anti-venom, strange fruit or antipoison",
+		section = venomSection,
+		position = 0
+	)
+	default boolean venomCureEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "venomCureFlashOverride",
+		name = "Flash cure reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = venomSection,
+		position = 1
+	)
+	default ReminderOverride venomCureFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "venomCureNotify",
+		name = "Notify cure reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = venomSection,
+		position = 2
+	)
+	default ReminderOverride venomCureNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Disease",
+		description = "Reminder to cure disease<br><br>While diseased, when you have a Sanfew serum or Relicym's balm",
+		position = 29,
+		closedByDefault = true
+	)
+	String diseaseSection = "disease";
+
+	@ConfigItem(
+		keyName = "diseaseCureEnabled",
+		name = "Cure reminder",
+		description = "While diseased, show the cure with a light blue ! when you have a Sanfew serum or Relicym's balm",
+		section = diseaseSection,
+		position = 0
+	)
+	default boolean diseaseCureEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "diseaseCureFlashOverride",
+		name = "Flash cure reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = diseaseSection,
+		position = 1
+	)
+	default ReminderOverride diseaseCureFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "diseaseCureNotify",
+		name = "Notify cure reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = diseaseSection,
+		position = 2
+	)
+	default ReminderOverride diseaseCureNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Bleed",
+		description = "Reminder to cure bleeding<br><br>While bleeding, when you have a haemostatic dressing",
+		position = 30,
+		closedByDefault = true
+	)
+	String bleedSection = "bleed";
+
+	@ConfigItem(
+		keyName = "bleedCureEnabled",
+		name = "Cure reminder",
+		description = "While bleeding, show the cure with a light blue ! when you have a haemostatic dressing",
+		section = bleedSection,
+		position = 0
+	)
+	default boolean bleedCureEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "bleedCureFlashOverride",
+		name = "Flash cure reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = bleedSection,
+		position = 1
+	)
+	default ReminderOverride bleedCureFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "bleedCureNotify",
+		name = "Notify cure reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = bleedSection,
+		position = 2
+	)
+	default ReminderOverride bleedCureNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Corruption",
+		description = "Reminder to cast Ward of Arceuus when corrupted<br><br>While corrupted, when you can cast the Ward now:<br>Arceuus spellbook, runes, and the Ward not on cooldown",
+		position = 31,
+		closedByDefault = true
+	)
+	String corruptionSection = "corruption";
+
+	@ConfigItem(
+		keyName = "corruptionCureEnabled",
+		name = "Cure reminder",
+		description = "While corrupted, show a light blue ! when you can cast Ward of Arceuus",
+		section = corruptionSection,
+		position = 0
+	)
+	default boolean corruptionCureEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "corruptionCureFlashOverride",
+		name = "Flash cure reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = corruptionSection,
+		position = 1
+	)
+	default ReminderOverride corruptionCureFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "corruptionCureNotify",
+		name = "Notify cure reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = corruptionSection,
+		position = 2
+	)
+	default ReminderOverride corruptionCureNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
 		keyName = "equipmentHeader",
 		name = HEADER_START + "EQUIPMENT" + HEADER_END,
 		description = "",

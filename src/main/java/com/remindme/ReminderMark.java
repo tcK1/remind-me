@@ -17,6 +17,8 @@ public enum ReminderMark
 	READY(Color.YELLOW, false),
 	/** Red "!": something is missing. */
 	MISSING(Color.RED, false),
+	/** Light blue "!": a status effect to cure. */
+	CURE(new Color(90, 200, 255), false),
 	/** Orange "!": jewellery to put on. */
 	EQUIP(new Color(255, 140, 0), false),
 	/** Green "^": a boost to use. */

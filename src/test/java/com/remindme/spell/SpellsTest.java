@@ -11,6 +11,7 @@ import com.remindme.Fakes;
 import com.remindme.ReminderMark;
 import com.remindme.Rune;
 import com.remindme.RunecraftAltar;
+import com.remindme.status.StatusTracker;
 import java.util.List;
 import java.util.Map;
 import net.runelite.api.EquipmentInventorySlot;
@@ -249,7 +250,7 @@ public class SpellsTest
 		assertEquals("Cast Mark of Darkness", fixture.tooltip("remindMeMarkOfDarkness"));
 	}
 
-	// --- Ward of Arceuus ---
+	// --- Ward of Arceuus and corruption ---
 
 	private static final int ARCLIGHT = 200;
 
@@ -301,6 +302,28 @@ public class SpellsTest
 		assertFalse(DemonbaneGear.isWeaponEquipped(fixture.client));
 		Fakes.put(fixture.client, InventoryID.WORN, Fakes.worn(Map.of()));
 		assertFalse(DemonbaneGear.isWeaponEquipped(fixture.client));
+	}
+
+	@Test
+	public void corruptionCuredWithWard()
+	{
+		StatusTracker statusTracker = org.mockito.Mockito.mock(StatusTracker.class);
+		WardOfArceuusReminder ward = start(new WardOfArceuusReminder(fixture.spellServices));
+		CorruptionReminder corruption = start(new CorruptionReminder(fixture.spellServices, statusTracker, ward));
+		fixture.spellbook(Spellbook.ARCEUUS);
+		corruption.update();
+		assertNull(fixture.shown("remindMeStatusCorruption"));
+
+		when(statusTracker.isCorrupted()).thenReturn(true);
+		corruption.update();
+		assertEquals(ReminderMark.CURE, fixture.shown("remindMeStatusCorruption").getMark());
+		assertEquals("Corrupted: cast Ward of Arceuus", fixture.tooltip("remindMeStatusCorruption"));
+		assertEquals(List.of("Corrupted! Cast Ward of Arceuus."), fixture.notifications);
+
+		fixture.set(VarbitID.ARCEUUS_WARD_COOLDOWN, 1);
+		ward.update();
+		corruption.update();
+		assertNull(fixture.shown("remindMeStatusCorruption"));
 	}
 
 	// --- Magic Imbue ---

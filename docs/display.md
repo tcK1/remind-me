@@ -16,6 +16,7 @@ Settings at the top of the panel that apply to every reminder.
 |---|---|
 | Yellow ! | Something to do now: a spell to cast |
 | Red ! | Something is missing |
+| Light blue ! | A status effect to cure |
 | Orange ! | Equipment to put on (or take off) |
 | Orange swap arrows | Bolts to switch to |
 | Green ^ | A boost to use |

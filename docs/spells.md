@@ -57,6 +57,9 @@ In combat, casting a Demonbane spell, when the Mark isn't up.
 In combat with a demonbane weapon or Demonbane spell, when the Ward is neither
 up nor on cooldown.
 
+While you're corrupted, a separate reminder shows the Ward with a light blue !
+instead. See [Statuses](statuses.md#corruption).
+
 ## Thralls
 
 - **Cast reminder:** in combat on the Arceuus spellbook with the runes and the
