@@ -17,6 +17,8 @@ import com.remindme.spell.WardOfArceuusReminder;
 import com.remindme.status.StatusReminder;
 import com.remindme.status.StatusTracker;
 import com.remindme.thrall.ThrallReminder;
+import com.remindme.timetracking.TimeTrackingData;
+import com.remindme.timetracking.TimeTrackingReminder;
 import com.google.inject.Provides;
 import java.util.List;
 import javax.inject.Inject;
@@ -30,11 +32,12 @@ import net.runelite.client.eventbus.EventBus;
 import net.runelite.client.eventbus.Subscribe;
 import net.runelite.client.plugins.Plugin;
 import net.runelite.client.plugins.PluginDescriptor;
+import net.runelite.client.plugins.timetracking.TimeTrackingConfig;
 
 @PluginDescriptor(
 	name = "Remind Me",
-	description = "Reminders for things you keep forgetting, like casting thralls or Vengeance, drinking boost potions, curing poison, wearing charged jewellery, or bringing Slayer equipment",
-	tags = {"reminder", "hint", "thrall", "vengeance", "death charge", "spell", "potion", "boost", "special attack", "mining", "woodcutting", "fishing", "poison", "venom", "cure", "jewellery", "recoil", "bolts", "slayer", "remind me"}
+	description = "Reminders for things you keep forgetting, like casting thralls or Vengeance, drinking boost potions, curing poison, wearing charged jewellery, bringing Slayer equipment, or harvesting crops and bird houses once Time Tracking says they're ready",
+	tags = {"reminder", "hint", "thrall", "vengeance", "death charge", "spell", "potion", "boost", "special attack", "mining", "woodcutting", "fishing", "poison", "venom", "cure", "jewellery", "recoil", "bolts", "slayer", "farming", "herb run", "bird house", "time tracking", "remind me"}
 )
 public class RemindMePlugin extends Plugin
 {
@@ -114,6 +117,12 @@ public class RemindMePlugin extends Plugin
 	@Inject
 	private SlayerReminder slayerReminder;
 
+	@Inject
+	private TimeTrackingData timeTrackingData;
+
+	@Inject
+	private TimeTrackingReminder timeTrackingReminder;
+
 	// What the reminders rely on, kept up to date from game events.
 	private List<Object> trackers;
 
@@ -126,7 +135,7 @@ public class RemindMePlugin extends Plugin
 	{
 		resetTrackers();
 		trackers = List.of(combatTracker, bankTracker, combatStyleTracker, spellCastTracker, statusTracker,
-			activityTracker);
+			activityTracker, timeTrackingData);
 		trackers.forEach(eventBus::register);
 		clientThread.invoke(bankTracker::scanScene);
 
@@ -134,7 +143,7 @@ public class RemindMePlugin extends Plugin
 		reminders = List.of(chargeReminder, vengeanceReminder, magicImbueReminder, shadowVeilReminder,
 			markOfDarknessReminder, wardOfArceuusReminder, thrallReminder, deathChargeReminder,
 			boostReminder, skillingBoostReminder, statusReminder, corruptionReminder,
-			equipmentReminder, boltSwitchReminder, slayerReminder);
+			equipmentReminder, boltSwitchReminder, slayerReminder, timeTrackingReminder);
 		for (Reminder reminder : reminders)
 		{
 			reminder.startUp(this);
@@ -193,5 +202,12 @@ public class RemindMePlugin extends Plugin
 	RemindMeConfig provideConfig(ConfigManager configManager)
 	{
 		return configManager.getConfig(RemindMeConfig.class);
+	}
+
+	// Time Tracking's trackers read its settings, e.g. whether to prefer the soonest completion.
+	@Provides
+	TimeTrackingConfig provideTimeTrackingConfig(ConfigManager configManager)
+	{
+		return configManager.getConfig(TimeTrackingConfig.class);
 	}
 }

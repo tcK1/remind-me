@@ -128,7 +128,7 @@ public abstract class ReminderGroup<K extends Enum<K>> implements Reminder
 			{
 				showing.remove(key);
 				setIcon(key, defaultIconItemId(key));
-				display.show(new Shown(editModeMark(), editModeName(key) + " (edit mode)", flash(key)));
+				show(key, display, new Shown(editModeMark(), editModeName(key) + " (edit mode)", flash(key)));
 				continue;
 			}
 
@@ -142,8 +142,16 @@ public abstract class ReminderGroup<K extends Enum<K>> implements Reminder
 				ReminderOverride notify = setting(key, "Notify", ReminderOverride.class, ReminderOverride.DEFAULT);
 				notifier.notify(notify.resolve(config.notification()), String.join(" ", shown.details));
 			}
-			display.show(shown);
+			show(key, display, shown);
 		}
+	}
+
+	/**
+	 * Shows the reminder (or nothing, when null) where the display mode says. Groups can place theirs elsewhere.
+	 */
+	protected void show(K key, ReminderDisplay display, Shown shown)
+	{
+		display.show(shown);
 	}
 
 	@Override

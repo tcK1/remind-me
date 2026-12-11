@@ -10,7 +10,7 @@ thralls or Vengeance, or drinking boost potions.
 Every reminder and its settings: [Spells](docs/spells.md) ·
 [Boosts](docs/boosts.md) · [Statuses](docs/statuses.md) ·
 [Equipment](docs/equipment.md) · [Slayer](docs/slayer.md) ·
-[Display](docs/display.md)
+[Time Tracking](docs/time-tracking.md) · [Display](docs/display.md)
 
 ## Spells
 
@@ -64,6 +64,19 @@ your inventory to equip; a red ! means you don't have it. **Show when** picks
 whether they show near the monster, for your current task, or both.
 
 [All Slayer reminders](docs/slayer.md)
+
+## Time Tracking
+
+<img src="docs/reminder_example_bank.png" align="right" width="261" alt="The bank interface open, with bird house and farming patch reminders in two columns on its right, each with a yellow !.">
+
+A yellow ! when RuneLite's **Time Tracking** plugin says your **bird houses**
+or a kind of farming patch, such as **herbs** or **trees**, are ready. They
+need Time Tracking on, since it records your patches when you see them.
+
+**Bank interface only**, on by default, shows them only while the bank is
+open, on its right side. You still get notified as soon as something's ready.
+
+[All Time Tracking reminders](docs/time-tracking.md)
 
 ## Display
 

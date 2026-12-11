@@ -32,20 +32,26 @@ public class ReminderDisplayFactory
 	private FlashAnimation flashAnimation;
 
 	private ReminderGroupOverlay groupOverlay;
+	private ReminderBankOverlay bankOverlay;
 
 	/**
-	 * Adds the overlay that draws grouped reminders together. Call before creating any display.
+	 * Adds the overlays that draw grouped reminders together and reminders beside the bank. Call before creating
+	 * any display.
 	 */
 	public void startUp(Plugin plugin)
 	{
 		groupOverlay = new ReminderGroupOverlay(plugin, client, tooltipManager, config);
 		overlayManager.add(groupOverlay);
+		bankOverlay = new ReminderBankOverlay(plugin, client, tooltipManager, config);
+		overlayManager.add(bankOverlay);
 	}
 
 	public void shutDown()
 	{
 		overlayManager.remove(groupOverlay);
 		groupOverlay = null;
+		overlayManager.remove(bankOverlay);
+		bankOverlay = null;
 	}
 
 	/**
@@ -54,6 +60,6 @@ public class ReminderDisplayFactory
 	public ReminderDisplay create(Plugin plugin, String overlayName)
 	{
 		return new ReminderDisplay(plugin, overlayName, client, config, runeLiteConfig, infoBoxManager, overlayManager,
-			tooltipManager, flashAnimation, groupOverlay);
+			tooltipManager, flashAnimation, groupOverlay, bankOverlay);
 	}
 }

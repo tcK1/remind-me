@@ -5,6 +5,7 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 import java.awt.Dimension;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
@@ -110,6 +111,71 @@ public class ReminderOverlayTest
 		group.removeMember(member);
 		assertNull(group.render(graphics));
 		assertEquals("remindMeGroup", group.getName());
+	}
+
+	private ReminderBankOverlay bankOverlay(Client client)
+	{
+		return new ReminderBankOverlay(mock(Plugin.class), client, mock(TooltipManager.class), config);
+	}
+
+	private ReminderOverlay besideBank(boolean visible)
+	{
+		ReminderOverlay overlay = overlay(16, 16, visible, true);
+		overlay.setBesideBank(true);
+		return overlay;
+	}
+
+	@Test
+	public void besideBankOnlyDrawnByTheBankOverlay()
+	{
+		ReminderOverlay overlay = besideBank(true);
+		assertNull(overlay.render(graphics));
+		assertEquals(false, overlay.isShowingInGroup());
+		assertEquals(true, overlay.isShowingBesideBank());
+	}
+
+	@Test
+	public void bankOverlayDrawsNothingWithTheBankClosed()
+	{
+		Client client = mock(Client.class);
+		ReminderBankOverlay bank = bankOverlay(client);
+		bank.addMember(besideBank(true));
+		assertNull(bank.render(graphics));
+
+		net.runelite.api.widgets.Widget widget = mock(net.runelite.api.widgets.Widget.class);
+		when(widget.isHidden()).thenReturn(true);
+		when(client.getWidget(net.runelite.api.gameval.InterfaceID.Bankmain.UNIVERSE)).thenReturn(widget);
+		assertNull(bank.render(graphics));
+	}
+
+	@Test
+	public void bankOverlayDrawsAColumnRightOfTheBank()
+	{
+		doReturn(2).when(config).overlayGroupGap();
+		doReturn(2).when(config).overlayGroupWrap();
+		Client client = mock(Client.class);
+		net.runelite.api.widgets.Widget widget = mock(net.runelite.api.widgets.Widget.class);
+		when(widget.getBounds()).thenReturn(new java.awt.Rectangle(10, 20, 100, 200));
+		when(client.getWidget(net.runelite.api.gameval.InterfaceID.Bankmain.UNIVERSE)).thenReturn(widget);
+		ReminderBankOverlay bank = bankOverlay(client);
+		for (int i = 0; i < 3; i++)
+		{
+			bank.addMember(besideBank(true));
+		}
+		bank.addMember(besideBank(false));
+		// Not beside the bank, so not drawn here.
+		bank.addMember(overlay(16, 16, true, true));
+
+		Graphics2D spy = org.mockito.Mockito.spy(graphics);
+		bank.render(spy);
+		// Two per column: the first two down the bank's right edge, the third starting the next column.
+		org.mockito.Mockito.verify(spy).translate(112, 20);
+		org.mockito.Mockito.verify(spy).translate(112, 54);
+		org.mockito.Mockito.verify(spy).translate(146, 20);
+		org.mockito.Mockito.verify(spy, org.mockito.Mockito.times(3)).drawImage(
+			org.mockito.ArgumentMatchers.any(java.awt.Image.class), org.mockito.ArgumentMatchers.eq(0),
+			org.mockito.ArgumentMatchers.eq(0), org.mockito.ArgumentMatchers.eq(32), org.mockito.ArgumentMatchers.eq(32),
+			org.mockito.ArgumentMatchers.isNull());
 	}
 
 	@Test

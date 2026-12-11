@@ -14,7 +14,7 @@ Settings at the top of the panel that apply to every reminder.
 
 | Mark | Meaning |
 |---|---|
-| Yellow ! | Something to do now: a spell to cast |
+| Yellow ! | Something to do now: a spell to cast, crops to harvest |
 | Red ! | Something is missing |
 | Light blue ! | A status effect to cure |
 | Orange ! | Equipment to put on (or take off) |

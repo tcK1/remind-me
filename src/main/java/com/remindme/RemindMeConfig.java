@@ -242,6 +242,8 @@ public interface RemindMeConfig extends Config
 	String HEADER_END = "</div></html>";
 	// A smaller heading inside a header's list, e.g. "Combat" under BOOSTS.
 	String SUBHEADER_START = "<html><div style='text-align:center;width:" + HEADER_WIDTH * 10 / 13 + "px'>";
+	// A short note under a header, in smaller grey text, wrapping to the row's width.
+	String NOTE_START = "<html><div style='text-align:center;color:#a5a5a5;font-size:90%;width:" + HEADER_WIDTH * 10 / 13 + "px'>";
 
 	@ConfigItem(
 		keyName = "spellsHeader",
@@ -3297,6 +3299,478 @@ public interface RemindMeConfig extends Config
 		position = 3
 	)
 	default ReminderOverride rockHammerSlayerNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "timeTrackingHeader",
+		name = HEADER_START + "TIME TRACKING" + HEADER_END,
+		description = "",
+		position = 73
+	)
+	default void timeTrackingHeader()
+	{
+	}
+
+	// A note under the header. Hover text can't carry it: the name is HTML, which breaks RuneLite's tooltip.
+	@ConfigItem(
+		keyName = "timeTrackingNote",
+		name = NOTE_START + "Needs RuneLite's Time Tracking plugin on." + HEADER_END,
+		description = "",
+		position = 74
+	)
+	default void timeTrackingNote()
+	{
+	}
+
+	@ConfigItem(
+		keyName = "timeTrackingBankOnly",
+		name = "Bank interface only",
+		description = "Show these reminders only while the bank is open, in a column on its right, instead of as the Style setting says. Notifications still come when something's ready",
+		position = 75
+	)
+	default boolean timeTrackingBankOnly()
+	{
+		return true;
+	}
+
+	@ConfigSection(
+		name = "Bird houses",
+		description = "Reminder to collect bird houses<br><br>When Time Tracking says your bird houses are ready to collect. With its Prefer soonest completion setting on, when the first one is",
+		position = 76,
+		closedByDefault = true
+	)
+	String birdHouseReadySection = "birdHouseReady";
+
+	@ConfigItem(
+		keyName = "birdHouseReadyEnabled",
+		name = "Ready reminder",
+		description = "When Time Tracking says your bird houses are ready to collect, show them with a yellow !",
+		section = birdHouseReadySection,
+		position = 0
+	)
+	default boolean birdHouseReadyEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "birdHouseReadyFlashOverride",
+		name = "Flash ready reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = birdHouseReadySection,
+		position = 1
+	)
+	default ReminderOverride birdHouseReadyFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "birdHouseReadyNotify",
+		name = "Notify ready reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = birdHouseReadySection,
+		position = 2
+	)
+	default ReminderOverride birdHouseReadyNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Herb patches",
+		description = "Reminder to harvest herb patches<br><br>When Time Tracking says your herb patches are ready to harvest. With its Prefer soonest completion setting on, when the first one is",
+		position = 77,
+		closedByDefault = true
+	)
+	String herbReadySection = "herbReady";
+
+	@ConfigItem(
+		keyName = "herbReadyEnabled",
+		name = "Ready reminder",
+		description = "When Time Tracking says your herb patches are ready to harvest, show them with a yellow !",
+		section = herbReadySection,
+		position = 0
+	)
+	default boolean herbReadyEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "herbReadyFlashOverride",
+		name = "Flash ready reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = herbReadySection,
+		position = 1
+	)
+	default ReminderOverride herbReadyFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "herbReadyNotify",
+		name = "Notify ready reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = herbReadySection,
+		position = 2
+	)
+	default ReminderOverride herbReadyNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Allotments",
+		description = "Reminder to harvest allotments<br><br>When Time Tracking says your allotments are ready to harvest. With its Prefer soonest completion setting on, when the first one is",
+		position = 78,
+		closedByDefault = true
+	)
+	String allotmentReadySection = "allotmentReady";
+
+	@ConfigItem(
+		keyName = "allotmentReadyEnabled",
+		name = "Ready reminder",
+		description = "When Time Tracking says your allotments are ready to harvest, show them with a yellow !",
+		section = allotmentReadySection,
+		position = 0
+	)
+	default boolean allotmentReadyEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "allotmentReadyFlashOverride",
+		name = "Flash ready reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = allotmentReadySection,
+		position = 1
+	)
+	default ReminderOverride allotmentReadyFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "allotmentReadyNotify",
+		name = "Notify ready reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = allotmentReadySection,
+		position = 2
+	)
+	default ReminderOverride allotmentReadyNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Flower patches",
+		description = "Reminder to harvest flower patches<br><br>When Time Tracking says your flower patches are ready to harvest. With its Prefer soonest completion setting on, when the first one is",
+		position = 79,
+		closedByDefault = true
+	)
+	String flowerReadySection = "flowerReady";
+
+	@ConfigItem(
+		keyName = "flowerReadyEnabled",
+		name = "Ready reminder",
+		description = "When Time Tracking says your flower patches are ready to harvest, show them with a yellow !",
+		section = flowerReadySection,
+		position = 0
+	)
+	default boolean flowerReadyEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "flowerReadyFlashOverride",
+		name = "Flash ready reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = flowerReadySection,
+		position = 1
+	)
+	default ReminderOverride flowerReadyFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "flowerReadyNotify",
+		name = "Notify ready reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = flowerReadySection,
+		position = 2
+	)
+	default ReminderOverride flowerReadyNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Tree patches",
+		description = "Reminder to check tree patches<br><br>When Time Tracking says your tree patches are ready to check. With its Prefer soonest completion setting on, when the first one is",
+		position = 80,
+		closedByDefault = true
+	)
+	String treeReadySection = "treeReady";
+
+	@ConfigItem(
+		keyName = "treeReadyEnabled",
+		name = "Ready reminder",
+		description = "When Time Tracking says your tree patches are ready to check, show them with a yellow !",
+		section = treeReadySection,
+		position = 0
+	)
+	default boolean treeReadyEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "treeReadyFlashOverride",
+		name = "Flash ready reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = treeReadySection,
+		position = 1
+	)
+	default ReminderOverride treeReadyFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "treeReadyNotify",
+		name = "Notify ready reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = treeReadySection,
+		position = 2
+	)
+	default ReminderOverride treeReadyNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Fruit tree patches",
+		description = "Reminder to check fruit tree patches<br><br>When Time Tracking says your fruit tree patches are ready to check. With its Prefer soonest completion setting on, when the first one is",
+		position = 81,
+		closedByDefault = true
+	)
+	String fruitTreeReadySection = "fruitTreeReady";
+
+	@ConfigItem(
+		keyName = "fruitTreeReadyEnabled",
+		name = "Ready reminder",
+		description = "When Time Tracking says your fruit tree patches are ready to check, show them with a yellow !",
+		section = fruitTreeReadySection,
+		position = 0
+	)
+	default boolean fruitTreeReadyEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "fruitTreeReadyFlashOverride",
+		name = "Flash ready reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = fruitTreeReadySection,
+		position = 1
+	)
+	default ReminderOverride fruitTreeReadyFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "fruitTreeReadyNotify",
+		name = "Notify ready reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = fruitTreeReadySection,
+		position = 2
+	)
+	default ReminderOverride fruitTreeReadyNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Hops patches",
+		description = "Reminder to harvest hops patches<br><br>When Time Tracking says your hops patches are ready to harvest. With its Prefer soonest completion setting on, when the first one is",
+		position = 82,
+		closedByDefault = true
+	)
+	String hopsReadySection = "hopsReady";
+
+	@ConfigItem(
+		keyName = "hopsReadyEnabled",
+		name = "Ready reminder",
+		description = "When Time Tracking says your hops patches are ready to harvest, show them with a yellow !",
+		section = hopsReadySection,
+		position = 0
+	)
+	default boolean hopsReadyEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "hopsReadyFlashOverride",
+		name = "Flash ready reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = hopsReadySection,
+		position = 1
+	)
+	default ReminderOverride hopsReadyFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "hopsReadyNotify",
+		name = "Notify ready reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = hopsReadySection,
+		position = 2
+	)
+	default ReminderOverride hopsReadyNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Bush patches",
+		description = "Reminder to check bush patches<br><br>When Time Tracking says your bush patches are ready to check. With its Prefer soonest completion setting on, when the first one is",
+		position = 83,
+		closedByDefault = true
+	)
+	String bushReadySection = "bushReady";
+
+	@ConfigItem(
+		keyName = "bushReadyEnabled",
+		name = "Ready reminder",
+		description = "When Time Tracking says your bush patches are ready to check, show them with a yellow !",
+		section = bushReadySection,
+		position = 0
+	)
+	default boolean bushReadyEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "bushReadyFlashOverride",
+		name = "Flash ready reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = bushReadySection,
+		position = 1
+	)
+	default ReminderOverride bushReadyFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "bushReadyNotify",
+		name = "Notify ready reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = bushReadySection,
+		position = 2
+	)
+	default ReminderOverride bushReadyNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Grape vines",
+		description = "Reminder to harvest grape vines<br><br>When Time Tracking says your grape vines are ready to harvest. With its Prefer soonest completion setting on, when the first one is",
+		position = 84,
+		closedByDefault = true
+	)
+	String grapeReadySection = "grapeReady";
+
+	@ConfigItem(
+		keyName = "grapeReadyEnabled",
+		name = "Ready reminder",
+		description = "When Time Tracking says your grape vines are ready to harvest, show them with a yellow !",
+		section = grapeReadySection,
+		position = 0
+	)
+	default boolean grapeReadyEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "grapeReadyFlashOverride",
+		name = "Flash ready reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = grapeReadySection,
+		position = 1
+	)
+	default ReminderOverride grapeReadyFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "grapeReadyNotify",
+		name = "Notify ready reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = grapeReadySection,
+		position = 2
+	)
+	default ReminderOverride grapeReadyNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Special patches",
+		description = "Reminder to check special patches<br><br>When Time Tracking says your special patches (e.g. seaweed, cactus, hespori) are ready to check. With its Prefer soonest completion setting on, when the first one is",
+		position = 85,
+		closedByDefault = true
+	)
+	String specialReadySection = "specialReady";
+
+	@ConfigItem(
+		keyName = "specialReadyEnabled",
+		name = "Ready reminder",
+		description = "When Time Tracking says your special patches (e.g. seaweed, cactus, hespori) are ready to check, show them with a yellow !",
+		section = specialReadySection,
+		position = 0
+	)
+	default boolean specialReadyEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "specialReadyFlashOverride",
+		name = "Flash ready reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = specialReadySection,
+		position = 1
+	)
+	default ReminderOverride specialReadyFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "specialReadyNotify",
+		name = "Notify ready reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = specialReadySection,
+		position = 2
+	)
+	default ReminderOverride specialReadyNotify()
 	{
 		return ReminderOverride.DEFAULT;
 	}
