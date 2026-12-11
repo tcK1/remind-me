@@ -1,0 +1,153 @@
+package com.remindme;
+
+import com.remindme.spell.ChargeReminder;
+import com.remindme.spell.DeathChargeReminder;
+import com.remindme.spell.MagicImbueReminder;
+import com.remindme.spell.MarkOfDarknessReminder;
+import com.remindme.spell.ShadowVeilReminder;
+import com.remindme.spell.VengeanceReminder;
+import com.remindme.spell.WardOfArceuusReminder;
+import com.remindme.thrall.ThrallReminder;
+import com.google.inject.Provides;
+import java.util.List;
+import javax.inject.Inject;
+import net.runelite.api.GameState;
+import net.runelite.api.events.ClientTick;
+import net.runelite.api.events.GameStateChanged;
+import net.runelite.api.events.GameTick;
+import net.runelite.client.callback.ClientThread;
+import net.runelite.client.config.ConfigManager;
+import net.runelite.client.eventbus.EventBus;
+import net.runelite.client.eventbus.Subscribe;
+import net.runelite.client.plugins.Plugin;
+import net.runelite.client.plugins.PluginDescriptor;
+
+@PluginDescriptor(
+	name = "Remind Me",
+	description = "Reminders for things you keep forgetting, like casting thralls or Vengeance",
+	tags = {"reminder", "hint", "thrall", "vengeance", "death charge", "spell", "remind me"}
+)
+public class RemindMePlugin extends Plugin
+{
+	@Inject
+	private EventBus eventBus;
+
+	@Inject
+	private ClientThread clientThread;
+
+	@Inject
+	private CombatTracker combatTracker;
+
+	@Inject
+	private BankTracker bankTracker;
+
+	@Inject
+	private CombatStyleTracker combatStyleTracker;
+
+	@Inject
+	private ReminderDisplayFactory displayFactory;
+
+	@Inject
+	private SpellCastTracker spellCastTracker;
+
+	@Inject
+	private QuestTracker questTracker;
+
+	@Inject
+	private ChargeReminder chargeReminder;
+
+	@Inject
+	private VengeanceReminder vengeanceReminder;
+
+	@Inject
+	private MagicImbueReminder magicImbueReminder;
+
+	@Inject
+	private ShadowVeilReminder shadowVeilReminder;
+
+	@Inject
+	private MarkOfDarknessReminder markOfDarknessReminder;
+
+	@Inject
+	private WardOfArceuusReminder wardOfArceuusReminder;
+
+	@Inject
+	private ThrallReminder thrallReminder;
+
+	@Inject
+	private DeathChargeReminder deathChargeReminder;
+
+	// What the reminders rely on, kept up to date from game events.
+	private List<Object> trackers;
+
+	// In the config panel's order, which is also their order in the grouped overlay.
+	private List<Reminder> reminders;
+
+	@Override
+	protected void startUp()
+	{
+		resetTrackers();
+		trackers = List.of(combatTracker, bankTracker, combatStyleTracker, spellCastTracker);
+		trackers.forEach(eventBus::register);
+		clientThread.invoke(bankTracker::scanScene);
+
+		displayFactory.startUp(this);
+		reminders = List.of(chargeReminder, vengeanceReminder, magicImbueReminder, shadowVeilReminder,
+			markOfDarknessReminder, wardOfArceuusReminder, thrallReminder, deathChargeReminder);
+		for (Reminder reminder : reminders)
+		{
+			reminder.startUp(this);
+			// Some track game events, e.g. chat messages or monsters spawning.
+			eventBus.register(reminder);
+		}
+	}
+
+	@Override
+	protected void shutDown()
+	{
+		trackers.forEach(eventBus::unregister);
+		clientThread.invoke(bankTracker::clear);
+		for (Reminder reminder : reminders)
+		{
+			eventBus.unregister(reminder);
+			reminder.shutDown();
+		}
+		displayFactory.shutDown();
+	}
+
+	@Subscribe
+	public void onGameTick(GameTick event)
+	{
+		reminders.forEach(Reminder::update);
+	}
+
+	@Subscribe
+	public void onClientTick(ClientTick event)
+	{
+		reminders.forEach(Reminder::animate);
+	}
+
+	@Subscribe
+	public void onGameStateChanged(GameStateChanged event)
+	{
+		if (event.getGameState() != GameState.LOGGED_IN && event.getGameState() != GameState.LOADING)
+		{
+			resetTrackers();
+			reminders.forEach(Reminder::hide);
+		}
+	}
+
+	private void resetTrackers()
+	{
+		combatTracker.reset();
+		combatStyleTracker.reset();
+		spellCastTracker.reset();
+		questTracker.reset();
+	}
+
+	@Provides
+	RemindMeConfig provideConfig(ConfigManager configManager)
+	{
+		return configManager.getConfig(RemindMeConfig.class);
+	}
+}
