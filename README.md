@@ -1,9 +1,16 @@
+<p align="center">
+  <img src="docs/header.png" width="840" alt="Remind Me. A thrall spell, a divine super combat potion, an antipoison, a ring of recoil and a rock hammer, each marked the way the plugin shows them.">
+</p>
+
+<img src="docs/config.gif" align="right" width="261" alt="Scrolling through the Remind Me config panel: the equipment reminders, then the Slayer ones.">
+
 Shows hints to remind you to do things you keep forgetting, like casting
 thralls or Vengeance, or drinking boost potions.
 
 Every reminder and its settings: [Spells](docs/spells.md) ·
 [Boosts](docs/boosts.md) · [Statuses](docs/statuses.md) ·
-[Equipment](docs/equipment.md) · [Display](docs/display.md)
+[Equipment](docs/equipment.md) · [Slayer](docs/slayer.md) ·
+[Display](docs/display.md)
 
 ## Spells
 
@@ -48,6 +55,15 @@ worn, for example:
   current target.
 
 [All equipment reminders](docs/equipment.md)
+
+## Slayer
+
+Reminders for the Slayer equipment a monster needs, such as a **rock hammer**
+for gargoyles or **earmuffs** for banshees. An orange ! means the item is in
+your inventory to equip; a red ! means you don't have it. **Show when** picks
+whether they show near the monster, for your current task, or both.
+
+[All Slayer reminders](docs/slayer.md)
 
 ## Display
 

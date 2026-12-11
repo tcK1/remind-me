@@ -5,6 +5,7 @@ import com.remindme.boost.SkillingBoostReminder;
 import com.remindme.equipment.ActivityTracker;
 import com.remindme.equipment.BoltSwitchReminder;
 import com.remindme.equipment.EquipmentReminder;
+import com.remindme.slayer.SlayerReminder;
 import com.remindme.spell.ChargeReminder;
 import com.remindme.spell.CorruptionReminder;
 import com.remindme.spell.DeathChargeReminder;
@@ -32,8 +33,8 @@ import net.runelite.client.plugins.PluginDescriptor;
 
 @PluginDescriptor(
 	name = "Remind Me",
-	description = "Reminders for things you keep forgetting, like casting thralls or Vengeance, drinking boost potions, curing poison, or wearing charged jewellery",
-	tags = {"reminder", "hint", "thrall", "vengeance", "death charge", "spell", "potion", "boost", "special attack", "mining", "woodcutting", "fishing", "poison", "venom", "cure", "jewellery", "recoil", "bolts", "remind me"}
+	description = "Reminders for things you keep forgetting, like casting thralls or Vengeance, drinking boost potions, curing poison, wearing charged jewellery, or bringing Slayer equipment",
+	tags = {"reminder", "hint", "thrall", "vengeance", "death charge", "spell", "potion", "boost", "special attack", "mining", "woodcutting", "fishing", "poison", "venom", "cure", "jewellery", "recoil", "bolts", "slayer", "remind me"}
 )
 public class RemindMePlugin extends Plugin
 {
@@ -110,6 +111,9 @@ public class RemindMePlugin extends Plugin
 	@Inject
 	private BoltSwitchReminder boltSwitchReminder;
 
+	@Inject
+	private SlayerReminder slayerReminder;
+
 	// What the reminders rely on, kept up to date from game events.
 	private List<Object> trackers;
 
@@ -130,13 +134,14 @@ public class RemindMePlugin extends Plugin
 		reminders = List.of(chargeReminder, vengeanceReminder, magicImbueReminder, shadowVeilReminder,
 			markOfDarknessReminder, wardOfArceuusReminder, thrallReminder, deathChargeReminder,
 			boostReminder, skillingBoostReminder, statusReminder, corruptionReminder,
-			equipmentReminder, boltSwitchReminder);
+			equipmentReminder, boltSwitchReminder, slayerReminder);
 		for (Reminder reminder : reminders)
 		{
 			reminder.startUp(this);
 			// Some track game events, e.g. chat messages or monsters spawning.
 			eventBus.register(reminder);
 		}
+		clientThread.invoke(slayerReminder::scanScene);
 	}
 
 	@Override

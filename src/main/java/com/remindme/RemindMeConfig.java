@@ -2271,4 +2271,1033 @@ public interface RemindMeConfig extends Config
 	{
 		return ReminderOverride.DEFAULT;
 	}
+
+	@ConfigItem(
+		keyName = "slayerHeader",
+		name = HEADER_START + "SLAYER" + HEADER_END,
+		description = "",
+		position = 53
+	)
+	default void slayerHeader()
+	{
+	}
+
+	@ConfigItem(
+		keyName = "slayerTrigger",
+		name = "Show when",
+		description = "Nearby: fighting a monster that needs the item, or one within 15 tiles<br>Nearby and task: the same, but only for monsters of your current Slayer task<br>Nearby or task: also whenever your current Slayer task needs it, wherever you are<br>Task: only for your current Slayer task, wherever you are",
+		position = 54
+	)
+	default SlayerTrigger slayerTrigger()
+	{
+		return SlayerTrigger.NEARBY_AND_TASK;
+	}
+
+	@ConfigSection(
+		name = "Spiny helmet",
+		description = "Slayer reminder for spiny helmet<br><br>Near or fighting a wall beast, without a spiny helmet or Slayer helmet on",
+		position = 55,
+		closedByDefault = true
+	)
+	String spinyHelmetSlayerSection = "spinyHelmetSlayer";
+
+	@ConfigItem(
+		keyName = "spinyHelmetSlayerEnabled",
+		name = "Slayer reminder",
+		description = "Near or fighting a wall beast, without a spiny helmet or Slayer helmet on, show an orange ! when one is in the inventory to equip, red ! when there's none",
+		section = spinyHelmetSlayerSection,
+		position = 0
+	)
+	default boolean spinyHelmetSlayerEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "spinyHelmetSlayerTriggerOverride",
+		name = "Show when",
+		description = "Default follows the global Show when setting at the top of the Slayer list",
+		section = spinyHelmetSlayerSection,
+		position = 1
+	)
+	default SlayerTriggerOverride spinyHelmetSlayerTrigger()
+	{
+		return SlayerTriggerOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "spinyHelmetSlayerFlashOverride",
+		name = "Flash Slayer reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = spinyHelmetSlayerSection,
+		position = 2
+	)
+	default ReminderOverride spinyHelmetSlayerFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "spinyHelmetSlayerNotify",
+		name = "Notify Slayer reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = spinyHelmetSlayerSection,
+		position = 3
+	)
+	default ReminderOverride spinyHelmetSlayerNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Reinforced goggles",
+		description = "Slayer reminder for reinforced goggles<br><br>Near or fighting a sourhog, without reinforced goggles or a Slayer helmet on",
+		position = 56,
+		closedByDefault = true
+	)
+	String reinforcedGogglesSlayerSection = "reinforcedGogglesSlayer";
+
+	@ConfigItem(
+		keyName = "reinforcedGogglesSlayerEnabled",
+		name = "Slayer reminder",
+		description = "Near or fighting a sourhog, without reinforced goggles or a Slayer helmet on, show an orange ! when one is in the inventory to equip, red ! when there's none",
+		section = reinforcedGogglesSlayerSection,
+		position = 0
+	)
+	default boolean reinforcedGogglesSlayerEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "reinforcedGogglesSlayerTriggerOverride",
+		name = "Show when",
+		description = "Default follows the global Show when setting at the top of the Slayer list",
+		section = reinforcedGogglesSlayerSection,
+		position = 1
+	)
+	default SlayerTriggerOverride reinforcedGogglesSlayerTrigger()
+	{
+		return SlayerTriggerOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "reinforcedGogglesSlayerFlashOverride",
+		name = "Flash Slayer reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = reinforcedGogglesSlayerSection,
+		position = 2
+	)
+	default ReminderOverride reinforcedGogglesSlayerFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "reinforcedGogglesSlayerNotify",
+		name = "Notify Slayer reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = reinforcedGogglesSlayerSection,
+		position = 3
+	)
+	default ReminderOverride reinforcedGogglesSlayerNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Shayzien armour (5)",
+		description = "Slayer reminder for shayzien armour (5)<br><br>Near or fighting a lizardman shaman, without the full tier 5 Shayzien armour (a Slayer helmet can replace the helm<br>after the hard Kourend & Kebos diary) on",
+		position = 57,
+		closedByDefault = true
+	)
+	String shayzienArmourSlayerSection = "shayzienArmourSlayer";
+
+	@ConfigItem(
+		keyName = "shayzienArmourSlayerEnabled",
+		name = "Slayer reminder",
+		description = "Near or fighting a lizardman shaman, without the full tier 5 Shayzien armour (a Slayer helmet can replace the helm after the hard Kourend & Kebos diary) on, show an orange ! when one is in the inventory to equip, red ! when there's none",
+		section = shayzienArmourSlayerSection,
+		position = 0
+	)
+	default boolean shayzienArmourSlayerEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "shayzienArmourSlayerTriggerOverride",
+		name = "Show when",
+		description = "Default follows the global Show when setting at the top of the Slayer list",
+		section = shayzienArmourSlayerSection,
+		position = 1
+	)
+	default SlayerTriggerOverride shayzienArmourSlayerTrigger()
+	{
+		return SlayerTriggerOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "shayzienArmourSlayerFlashOverride",
+		name = "Flash Slayer reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = shayzienArmourSlayerSection,
+		position = 2
+	)
+	default ReminderOverride shayzienArmourSlayerFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "shayzienArmourSlayerNotify",
+		name = "Notify Slayer reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = shayzienArmourSlayerSection,
+		position = 3
+	)
+	default ReminderOverride shayzienArmourSlayerNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Facemask",
+		description = "Slayer reminder for facemask<br><br>Near or fighting dust devils or smoke devils, without a facemask or Slayer helmet on",
+		position = 58,
+		closedByDefault = true
+	)
+	String facemaskSlayerSection = "facemaskSlayer";
+
+	@ConfigItem(
+		keyName = "facemaskSlayerEnabled",
+		name = "Slayer reminder",
+		description = "Near or fighting dust devils or smoke devils, without a facemask or Slayer helmet on, show an orange ! when one is in the inventory to equip, red ! when there's none",
+		section = facemaskSlayerSection,
+		position = 0
+	)
+	default boolean facemaskSlayerEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "facemaskSlayerTriggerOverride",
+		name = "Show when",
+		description = "Default follows the global Show when setting at the top of the Slayer list",
+		section = facemaskSlayerSection,
+		position = 1
+	)
+	default SlayerTriggerOverride facemaskSlayerTrigger()
+	{
+		return SlayerTriggerOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "facemaskSlayerFlashOverride",
+		name = "Flash Slayer reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = facemaskSlayerSection,
+		position = 2
+	)
+	default ReminderOverride facemaskSlayerFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "facemaskSlayerNotify",
+		name = "Notify Slayer reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = facemaskSlayerSection,
+		position = 3
+	)
+	default ReminderOverride facemaskSlayerNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Earmuffs",
+		description = "Slayer reminder for earmuffs<br><br>Near or fighting banshees, without earmuffs or a Slayer helmet on",
+		position = 59,
+		closedByDefault = true
+	)
+	String earmuffsSlayerSection = "earmuffsSlayer";
+
+	@ConfigItem(
+		keyName = "earmuffsSlayerEnabled",
+		name = "Slayer reminder",
+		description = "Near or fighting banshees, without earmuffs or a Slayer helmet on, show an orange ! when one is in the inventory to equip, red ! when there's none",
+		section = earmuffsSlayerSection,
+		position = 0
+	)
+	default boolean earmuffsSlayerEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "earmuffsSlayerTriggerOverride",
+		name = "Show when",
+		description = "Default follows the global Show when setting at the top of the Slayer list",
+		section = earmuffsSlayerSection,
+		position = 1
+	)
+	default SlayerTriggerOverride earmuffsSlayerTrigger()
+	{
+		return SlayerTriggerOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "earmuffsSlayerFlashOverride",
+		name = "Flash Slayer reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = earmuffsSlayerSection,
+		position = 2
+	)
+	default ReminderOverride earmuffsSlayerFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "earmuffsSlayerNotify",
+		name = "Notify Slayer reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = earmuffsSlayerSection,
+		position = 3
+	)
+	default ReminderOverride earmuffsSlayerNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Bag of salt",
+		description = "Slayer reminder for bag of salt<br><br>Near or fighting rockslugs, without a bag of salt",
+		position = 60,
+		closedByDefault = true
+	)
+	String bagOfSaltSlayerSection = "bagOfSaltSlayer";
+
+	@ConfigItem(
+		keyName = "bagOfSaltSlayerEnabled",
+		name = "Slayer reminder",
+		description = "Near or fighting rockslugs, without a bag of salt, show a red ! when it's missing",
+		section = bagOfSaltSlayerSection,
+		position = 0
+	)
+	default boolean bagOfSaltSlayerEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "bagOfSaltSlayerTriggerOverride",
+		name = "Show when",
+		description = "Default follows the global Show when setting at the top of the Slayer list",
+		section = bagOfSaltSlayerSection,
+		position = 1
+	)
+	default SlayerTriggerOverride bagOfSaltSlayerTrigger()
+	{
+		return SlayerTriggerOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "bagOfSaltSlayerFlashOverride",
+		name = "Flash Slayer reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = bagOfSaltSlayerSection,
+		position = 2
+	)
+	default ReminderOverride bagOfSaltSlayerFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "bagOfSaltSlayerNotify",
+		name = "Notify Slayer reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = bagOfSaltSlayerSection,
+		position = 3
+	)
+	default ReminderOverride bagOfSaltSlayerNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Ice cooler",
+		description = "Slayer reminder for ice cooler<br><br>Near or fighting desert lizards, without an ice cooler",
+		position = 61,
+		closedByDefault = true
+	)
+	String iceCoolerSlayerSection = "iceCoolerSlayer";
+
+	@ConfigItem(
+		keyName = "iceCoolerSlayerEnabled",
+		name = "Slayer reminder",
+		description = "Near or fighting desert lizards, without an ice cooler, show a red ! when it's missing",
+		section = iceCoolerSlayerSection,
+		position = 0
+	)
+	default boolean iceCoolerSlayerEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "iceCoolerSlayerTriggerOverride",
+		name = "Show when",
+		description = "Default follows the global Show when setting at the top of the Slayer list",
+		section = iceCoolerSlayerSection,
+		position = 1
+	)
+	default SlayerTriggerOverride iceCoolerSlayerTrigger()
+	{
+		return SlayerTriggerOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "iceCoolerSlayerFlashOverride",
+		name = "Flash Slayer reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = iceCoolerSlayerSection,
+		position = 2
+	)
+	default ReminderOverride iceCoolerSlayerFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "iceCoolerSlayerNotify",
+		name = "Notify Slayer reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = iceCoolerSlayerSection,
+		position = 3
+	)
+	default ReminderOverride iceCoolerSlayerNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Mirror shield",
+		description = "Slayer reminder for mirror shield<br><br>Near or fighting basilisks or cockatrice, without a mirror shield or V's shield on",
+		position = 62,
+		closedByDefault = true
+	)
+	String mirrorShieldSlayerSection = "mirrorShieldSlayer";
+
+	@ConfigItem(
+		keyName = "mirrorShieldSlayerEnabled",
+		name = "Slayer reminder",
+		description = "Near or fighting basilisks or cockatrice, without a mirror shield or V's shield on, show an orange ! when one is in the inventory to equip, red ! when there's none",
+		section = mirrorShieldSlayerSection,
+		position = 0
+	)
+	default boolean mirrorShieldSlayerEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "mirrorShieldSlayerTriggerOverride",
+		name = "Show when",
+		description = "Default follows the global Show when setting at the top of the Slayer list",
+		section = mirrorShieldSlayerSection,
+		position = 1
+	)
+	default SlayerTriggerOverride mirrorShieldSlayerTrigger()
+	{
+		return SlayerTriggerOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "mirrorShieldSlayerFlashOverride",
+		name = "Flash Slayer reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = mirrorShieldSlayerSection,
+		position = 2
+	)
+	default ReminderOverride mirrorShieldSlayerFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "mirrorShieldSlayerNotify",
+		name = "Notify Slayer reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = mirrorShieldSlayerSection,
+		position = 3
+	)
+	default ReminderOverride mirrorShieldSlayerNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Lit bug lantern",
+		description = "Slayer reminder for lit bug lantern<br><br>Near or fighting harpie bug swarms, without a lit bug lantern on",
+		position = 63,
+		closedByDefault = true
+	)
+	String litBugLanternSlayerSection = "litBugLanternSlayer";
+
+	@ConfigItem(
+		keyName = "litBugLanternSlayerEnabled",
+		name = "Slayer reminder",
+		description = "Near or fighting harpie bug swarms, without a lit bug lantern on, show an orange ! when one is in the inventory to equip, red ! when there's none",
+		section = litBugLanternSlayerSection,
+		position = 0
+	)
+	default boolean litBugLanternSlayerEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "litBugLanternSlayerTriggerOverride",
+		name = "Show when",
+		description = "Default follows the global Show when setting at the top of the Slayer list",
+		section = litBugLanternSlayerSection,
+		position = 1
+	)
+	default SlayerTriggerOverride litBugLanternSlayerTrigger()
+	{
+		return SlayerTriggerOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "litBugLanternSlayerFlashOverride",
+		name = "Flash Slayer reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = litBugLanternSlayerSection,
+		position = 2
+	)
+	default ReminderOverride litBugLanternSlayerFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "litBugLanternSlayerNotify",
+		name = "Notify Slayer reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = litBugLanternSlayerSection,
+		position = 3
+	)
+	default ReminderOverride litBugLanternSlayerNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Witchwood icon",
+		description = "Slayer reminder for witchwood icon<br><br>Near or fighting cave horrors, without a witchwood icon or Protect from Melee on",
+		position = 64,
+		closedByDefault = true
+	)
+	String witchwoodIconSlayerSection = "witchwoodIconSlayer";
+
+	@ConfigItem(
+		keyName = "witchwoodIconSlayerEnabled",
+		name = "Slayer reminder",
+		description = "Near or fighting cave horrors, without a witchwood icon or Protect from Melee on, show an orange ! when one is in the inventory to equip, red ! when there's none",
+		section = witchwoodIconSlayerSection,
+		position = 0
+	)
+	default boolean witchwoodIconSlayerEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "witchwoodIconSlayerTriggerOverride",
+		name = "Show when",
+		description = "Default follows the global Show when setting at the top of the Slayer list",
+		section = witchwoodIconSlayerSection,
+		position = 1
+	)
+	default SlayerTriggerOverride witchwoodIconSlayerTrigger()
+	{
+		return SlayerTriggerOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "witchwoodIconSlayerFlashOverride",
+		name = "Flash Slayer reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = witchwoodIconSlayerSection,
+		position = 2
+	)
+	default ReminderOverride witchwoodIconSlayerFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "witchwoodIconSlayerNotify",
+		name = "Notify Slayer reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = witchwoodIconSlayerSection,
+		position = 3
+	)
+	default ReminderOverride witchwoodIconSlayerNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Insulated boots",
+		description = "Slayer reminder for insulated boots<br><br>Near or fighting killerwatts, without insulated boots on",
+		position = 65,
+		closedByDefault = true
+	)
+	String insulatedBootsSlayerSection = "insulatedBootsSlayer";
+
+	@ConfigItem(
+		keyName = "insulatedBootsSlayerEnabled",
+		name = "Slayer reminder",
+		description = "Near or fighting killerwatts, without insulated boots on, show an orange ! when one is in the inventory to equip, red ! when there's none",
+		section = insulatedBootsSlayerSection,
+		position = 0
+	)
+	default boolean insulatedBootsSlayerEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "insulatedBootsSlayerTriggerOverride",
+		name = "Show when",
+		description = "Default follows the global Show when setting at the top of the Slayer list",
+		section = insulatedBootsSlayerSection,
+		position = 1
+	)
+	default SlayerTriggerOverride insulatedBootsSlayerTrigger()
+	{
+		return SlayerTriggerOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "insulatedBootsSlayerFlashOverride",
+		name = "Flash Slayer reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = insulatedBootsSlayerSection,
+		position = 2
+	)
+	default ReminderOverride insulatedBootsSlayerFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "insulatedBootsSlayerNotify",
+		name = "Notify Slayer reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = insulatedBootsSlayerSection,
+		position = 3
+	)
+	default ReminderOverride insulatedBootsSlayerNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Slayer gloves",
+		description = "Slayer reminder for slayer gloves<br><br>Near or fighting fever spiders, without slayer gloves on",
+		position = 66,
+		closedByDefault = true
+	)
+	String slayerGlovesSlayerSection = "slayerGlovesSlayer";
+
+	@ConfigItem(
+		keyName = "slayerGlovesSlayerEnabled",
+		name = "Slayer reminder",
+		description = "Near or fighting fever spiders, without slayer gloves on, show an orange ! when one is in the inventory to equip, red ! when there's none",
+		section = slayerGlovesSlayerSection,
+		position = 0
+	)
+	default boolean slayerGlovesSlayerEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "slayerGlovesSlayerTriggerOverride",
+		name = "Show when",
+		description = "Default follows the global Show when setting at the top of the Slayer list",
+		section = slayerGlovesSlayerSection,
+		position = 1
+	)
+	default SlayerTriggerOverride slayerGlovesSlayerTrigger()
+	{
+		return SlayerTriggerOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "slayerGlovesSlayerFlashOverride",
+		name = "Flash Slayer reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = slayerGlovesSlayerSection,
+		position = 2
+	)
+	default ReminderOverride slayerGlovesSlayerFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "slayerGlovesSlayerNotify",
+		name = "Notify Slayer reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = slayerGlovesSlayerSection,
+		position = 3
+	)
+	default ReminderOverride slayerGlovesSlayerNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Tortugan shield",
+		description = "Slayer reminder for tortugan shield<br><br>Near or fighting dire or shellbane gryphons, without a tortugan shield on",
+		position = 67,
+		closedByDefault = true
+	)
+	String tortuganShieldSlayerSection = "tortuganShieldSlayer";
+
+	@ConfigItem(
+		keyName = "tortuganShieldSlayerEnabled",
+		name = "Slayer reminder",
+		description = "Near or fighting dire or shellbane gryphons, without a tortugan shield on, show an orange ! when one is in the inventory to equip, red ! when there's none",
+		section = tortuganShieldSlayerSection,
+		position = 0
+	)
+	default boolean tortuganShieldSlayerEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "tortuganShieldSlayerTriggerOverride",
+		name = "Show when",
+		description = "Default follows the global Show when setting at the top of the Slayer list",
+		section = tortuganShieldSlayerSection,
+		position = 1
+	)
+	default SlayerTriggerOverride tortuganShieldSlayerTrigger()
+	{
+		return SlayerTriggerOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "tortuganShieldSlayerFlashOverride",
+		name = "Flash Slayer reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = tortuganShieldSlayerSection,
+		position = 2
+	)
+	default ReminderOverride tortuganShieldSlayerFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "tortuganShieldSlayerNotify",
+		name = "Notify Slayer reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = tortuganShieldSlayerSection,
+		position = 3
+	)
+	default ReminderOverride tortuganShieldSlayerNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Leaf-bladed weapon",
+		description = "Slayer reminder for leaf-bladed weapon<br><br>Near or fighting turoth or kurask, without a leaf-bladed weapon, broad ammunition or a Slayer's staff on",
+		position = 68,
+		closedByDefault = true
+	)
+	String leafBladedWeaponSlayerSection = "leafBladedWeaponSlayer";
+
+	@ConfigItem(
+		keyName = "leafBladedWeaponSlayerEnabled",
+		name = "Slayer reminder",
+		description = "Near or fighting turoth or kurask, without a leaf-bladed weapon, broad ammunition or a Slayer's staff on, show an orange ! when one is in the inventory to equip, red ! when there's none",
+		section = leafBladedWeaponSlayerSection,
+		position = 0
+	)
+	default boolean leafBladedWeaponSlayerEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "leafBladedWeaponSlayerTriggerOverride",
+		name = "Show when",
+		description = "Default follows the global Show when setting at the top of the Slayer list",
+		section = leafBladedWeaponSlayerSection,
+		position = 1
+	)
+	default SlayerTriggerOverride leafBladedWeaponSlayerTrigger()
+	{
+		return SlayerTriggerOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "leafBladedWeaponSlayerFlashOverride",
+		name = "Flash Slayer reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = leafBladedWeaponSlayerSection,
+		position = 2
+	)
+	default ReminderOverride leafBladedWeaponSlayerFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "leafBladedWeaponSlayerNotify",
+		name = "Notify Slayer reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = leafBladedWeaponSlayerSection,
+		position = 3
+	)
+	default ReminderOverride leafBladedWeaponSlayerNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Crystal chime",
+		description = "Slayer reminder for crystal chime<br><br>Near or fighting warped terrorbirds or tortoises, without a crystal chime",
+		position = 69,
+		closedByDefault = true
+	)
+	String crystalChimeSlayerSection = "crystalChimeSlayer";
+
+	@ConfigItem(
+		keyName = "crystalChimeSlayerEnabled",
+		name = "Slayer reminder",
+		description = "Near or fighting warped terrorbirds or tortoises, without a crystal chime, show a red ! when it's missing",
+		section = crystalChimeSlayerSection,
+		position = 0
+	)
+	default boolean crystalChimeSlayerEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "crystalChimeSlayerTriggerOverride",
+		name = "Show when",
+		description = "Default follows the global Show when setting at the top of the Slayer list",
+		section = crystalChimeSlayerSection,
+		position = 1
+	)
+	default SlayerTriggerOverride crystalChimeSlayerTrigger()
+	{
+		return SlayerTriggerOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "crystalChimeSlayerFlashOverride",
+		name = "Flash Slayer reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = crystalChimeSlayerSection,
+		position = 2
+	)
+	default ReminderOverride crystalChimeSlayerFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "crystalChimeSlayerNotify",
+		name = "Notify Slayer reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = crystalChimeSlayerSection,
+		position = 3
+	)
+	default ReminderOverride crystalChimeSlayerNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Fungicide spray",
+		description = "Slayer reminder for fungicide spray<br><br>Near or fighting zygomites, without a fungicide spray with charges left",
+		position = 70,
+		closedByDefault = true
+	)
+	String fungicideSpraySlayerSection = "fungicideSpraySlayer";
+
+	@ConfigItem(
+		keyName = "fungicideSpraySlayerEnabled",
+		name = "Slayer reminder",
+		description = "Near or fighting zygomites, without a fungicide spray with charges left, show a red ! when it's missing",
+		section = fungicideSpraySlayerSection,
+		position = 0
+	)
+	default boolean fungicideSpraySlayerEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "fungicideSpraySlayerTriggerOverride",
+		name = "Show when",
+		description = "Default follows the global Show when setting at the top of the Slayer list",
+		section = fungicideSpraySlayerSection,
+		position = 1
+	)
+	default SlayerTriggerOverride fungicideSpraySlayerTrigger()
+	{
+		return SlayerTriggerOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "fungicideSpraySlayerFlashOverride",
+		name = "Flash Slayer reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = fungicideSpraySlayerSection,
+		position = 2
+	)
+	default ReminderOverride fungicideSpraySlayerFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "fungicideSpraySlayerNotify",
+		name = "Notify Slayer reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = fungicideSpraySlayerSection,
+		position = 3
+	)
+	default ReminderOverride fungicideSpraySlayerNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Nose peg",
+		description = "Slayer reminder for nose peg<br><br>Near or fighting aberrant spectres, without a nose peg or Slayer helmet on",
+		position = 71,
+		closedByDefault = true
+	)
+	String nosePegSlayerSection = "nosePegSlayer";
+
+	@ConfigItem(
+		keyName = "nosePegSlayerEnabled",
+		name = "Slayer reminder",
+		description = "Near or fighting aberrant spectres, without a nose peg or Slayer helmet on, show an orange ! when one is in the inventory to equip, red ! when there's none",
+		section = nosePegSlayerSection,
+		position = 0
+	)
+	default boolean nosePegSlayerEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "nosePegSlayerTriggerOverride",
+		name = "Show when",
+		description = "Default follows the global Show when setting at the top of the Slayer list",
+		section = nosePegSlayerSection,
+		position = 1
+	)
+	default SlayerTriggerOverride nosePegSlayerTrigger()
+	{
+		return SlayerTriggerOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "nosePegSlayerFlashOverride",
+		name = "Flash Slayer reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = nosePegSlayerSection,
+		position = 2
+	)
+	default ReminderOverride nosePegSlayerFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "nosePegSlayerNotify",
+		name = "Notify Slayer reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = nosePegSlayerSection,
+		position = 3
+	)
+	default ReminderOverride nosePegSlayerNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Rock hammer",
+		description = "Slayer reminder for rock hammer<br><br>Near or fighting gargoyles or on the Grotesque Guardians' roof, without a rock hammer, rock thrownhammer or granite hammer",
+		position = 72,
+		closedByDefault = true
+	)
+	String rockHammerSlayerSection = "rockHammerSlayer";
+
+	@ConfigItem(
+		keyName = "rockHammerSlayerEnabled",
+		name = "Slayer reminder",
+		description = "Near or fighting gargoyles or on the Grotesque Guardians' roof, without a rock hammer, rock thrownhammer or granite hammer, show a red ! when it's missing",
+		section = rockHammerSlayerSection,
+		position = 0
+	)
+	default boolean rockHammerSlayerEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "rockHammerSlayerTriggerOverride",
+		name = "Show when",
+		description = "Default follows the global Show when setting at the top of the Slayer list",
+		section = rockHammerSlayerSection,
+		position = 1
+	)
+	default SlayerTriggerOverride rockHammerSlayerTrigger()
+	{
+		return SlayerTriggerOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "rockHammerSlayerFlashOverride",
+		name = "Flash Slayer reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = rockHammerSlayerSection,
+		position = 2
+	)
+	default ReminderOverride rockHammerSlayerFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "rockHammerSlayerNotify",
+		name = "Notify Slayer reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = rockHammerSlayerSection,
+		position = 3
+	)
+	default ReminderOverride rockHammerSlayerNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
 }
