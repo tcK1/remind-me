@@ -2,7 +2,8 @@ Shows hints to remind you to do things you keep forgetting, like casting
 thralls or Vengeance, or drinking boost potions.
 
 Every reminder and its settings: [Spells](docs/spells.md) ·
-[Boosts](docs/boosts.md) · [Display](docs/display.md)
+[Boosts](docs/boosts.md) · [Equipment](docs/equipment.md) ·
+[Display](docs/display.md)
 
 ## Spells
 
@@ -28,7 +29,22 @@ A green ^ when a boost has run out and you have something to restore it:
 
 [All boost reminders](docs/boosts.md)
 
+## Equipment
+
+An orange ! when jewellery or gear would help and it's in your inventory but not
+worn, for example:
+
+- A **ring of recoil** in combat.
+- A **salve amulet** against undead.
+- A **dodgy necklace** while pickpocketing.
+- **Ruby or diamond bolts (e)**, whichever deals more damage against your
+  current target.
+
+[All equipment reminders](docs/equipment.md)
+
 ## Display
+
+<img src="docs/reminders_example.png" align="right" width="261" alt="Three reminders: a thrall spell with a yellow !, jewellery to put on with an orange ! and bolts to switch to with orange swap arrows.">
 
 - **Style**: an infobox, one grouped overlay, or one overlay per reminder.
 - **Edit mode**: shows every enabled reminder so you can move them.

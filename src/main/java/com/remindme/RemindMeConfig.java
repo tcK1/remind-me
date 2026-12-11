@@ -1137,4 +1137,908 @@ public interface RemindMeConfig extends Config
 	{
 		return 0;
 	}
+
+	@ConfigItem(
+		keyName = "equipmentHeader",
+		name = HEADER_START + "EQUIPMENT" + HEADER_END,
+		description = "",
+		position = 32
+	)
+	default void equipmentHeader()
+	{
+	}
+
+	@ConfigSection(
+		name = "Ring of recoil",
+		description = "Reminder to put on ring of recoil<br><br>In combat, without a ring of recoil or recoil-charged ring of suffering on,<br>with one in the inventory",
+		position = 36,
+		closedByDefault = true
+	)
+	String ringOfRecoilSection = "ringOfRecoil";
+
+	@ConfigItem(
+		keyName = "ringOfRecoilEquipEnabled",
+		name = "Equip reminder",
+		description = "In combat, without a ring of recoil or recoil-charged ring of suffering on, show an orange ! when one is in the inventory",
+		section = ringOfRecoilSection,
+		position = 0
+	)
+	default boolean ringOfRecoilEquipEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "ringOfRecoilEquipFlashOverride",
+		name = "Flash equip reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = ringOfRecoilSection,
+		position = 1
+	)
+	default ReminderOverride ringOfRecoilEquipFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "ringOfRecoilEquipNotify",
+		name = "Notify equip reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = ringOfRecoilSection,
+		position = 2
+	)
+	default ReminderOverride ringOfRecoilEquipNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Phoenix necklace",
+		description = "Reminder to put on phoenix necklace<br><br>In combat, without a phoenix necklace on,<br>with one in the inventory",
+		position = 37,
+		closedByDefault = true
+	)
+	String phoenixNecklaceSection = "phoenixNecklace";
+
+	@ConfigItem(
+		keyName = "phoenixNecklaceEquipEnabled",
+		name = "Equip reminder",
+		description = "In combat, without a phoenix necklace on, show an orange ! when one is in the inventory",
+		section = phoenixNecklaceSection,
+		position = 0
+	)
+	default boolean phoenixNecklaceEquipEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "phoenixNecklaceEquipFlashOverride",
+		name = "Flash equip reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = phoenixNecklaceSection,
+		position = 1
+	)
+	default ReminderOverride phoenixNecklaceEquipFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "phoenixNecklaceEquipNotify",
+		name = "Notify equip reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = phoenixNecklaceSection,
+		position = 2
+	)
+	default ReminderOverride phoenixNecklaceEquipNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Necklace of faith",
+		description = "Reminder to put on necklace of faith<br><br>In combat, without a necklace of faith on,<br>with one in the inventory",
+		position = 38,
+		closedByDefault = true
+	)
+	String necklaceOfFaithSection = "necklaceOfFaith";
+
+	@ConfigItem(
+		keyName = "necklaceOfFaithEquipEnabled",
+		name = "Equip reminder",
+		description = "In combat, without a necklace of faith on, show an orange ! when one is in the inventory",
+		section = necklaceOfFaithSection,
+		position = 0
+	)
+	default boolean necklaceOfFaithEquipEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "necklaceOfFaithEquipFlashOverride",
+		name = "Flash equip reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = necklaceOfFaithSection,
+		position = 1
+	)
+	default ReminderOverride necklaceOfFaithEquipFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "necklaceOfFaithEquipNotify",
+		name = "Notify equip reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = necklaceOfFaithSection,
+		position = 2
+	)
+	default ReminderOverride necklaceOfFaithEquipNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Ring of life",
+		description = "Reminder to put on ring of life<br><br>In combat, without a ring of life on,<br>with one in the inventory",
+		position = 39,
+		closedByDefault = true
+	)
+	String ringOfLifeSection = "ringOfLife";
+
+	@ConfigItem(
+		keyName = "ringOfLifeEquipEnabled",
+		name = "Equip reminder",
+		description = "In combat, without a ring of life on, show an orange ! when one is in the inventory",
+		section = ringOfLifeSection,
+		position = 0
+	)
+	default boolean ringOfLifeEquipEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "ringOfLifeEquipFlashOverride",
+		name = "Flash equip reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = ringOfLifeSection,
+		position = 1
+	)
+	default ReminderOverride ringOfLifeEquipFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "ringOfLifeEquipNotify",
+		name = "Notify equip reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = ringOfLifeSection,
+		position = 2
+	)
+	default ReminderOverride ringOfLifeEquipNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Efaritay's aid",
+		description = "Reminder to put on Efaritay's aid<br><br>In combat with a vampyre, without Efaritay's aid on,<br>with one in the inventory",
+		position = 40,
+		closedByDefault = true
+	)
+	String efaritaysAidSection = "efaritaysAid";
+
+	@ConfigItem(
+		keyName = "efaritaysAidEquipEnabled",
+		name = "Equip reminder",
+		description = "In combat with a vampyre, without Efaritay's aid on, show an orange ! when one is in the inventory",
+		section = efaritaysAidSection,
+		position = 0
+	)
+	default boolean efaritaysAidEquipEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "efaritaysAidEquipFlashOverride",
+		name = "Flash equip reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = efaritaysAidSection,
+		position = 1
+	)
+	default ReminderOverride efaritaysAidEquipFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "efaritaysAidEquipNotify",
+		name = "Notify equip reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = efaritaysAidSection,
+		position = 2
+	)
+	default ReminderOverride efaritaysAidEquipNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Bracelet of slaughter",
+		description = "Reminder to put on bracelet of slaughter<br><br>In combat while on a Slayer task,<br>without a bracelet of slaughter or expeditious bracelet on,<br>with one in the inventory",
+		position = 41,
+		closedByDefault = true
+	)
+	String braceletOfSlaughterSection = "braceletOfSlaughter";
+
+	@ConfigItem(
+		keyName = "braceletOfSlaughterEquipEnabled",
+		name = "Equip reminder",
+		description = "In combat while on a Slayer task, without a bracelet of slaughter or expeditious bracelet on, show an orange ! when one is in the inventory",
+		section = braceletOfSlaughterSection,
+		position = 0
+	)
+	default boolean braceletOfSlaughterEquipEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "braceletOfSlaughterEquipFlashOverride",
+		name = "Flash equip reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = braceletOfSlaughterSection,
+		position = 1
+	)
+	default ReminderOverride braceletOfSlaughterEquipFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "braceletOfSlaughterEquipNotify",
+		name = "Notify equip reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = braceletOfSlaughterSection,
+		position = 2
+	)
+	default ReminderOverride braceletOfSlaughterEquipNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Expeditious bracelet",
+		description = "Reminder to put on expeditious bracelet<br><br>In combat while on a Slayer task,<br>without an expeditious bracelet or bracelet of slaughter on,<br>with one in the inventory",
+		position = 42,
+		closedByDefault = true
+	)
+	String expeditiousBraceletSection = "expeditiousBracelet";
+
+	@ConfigItem(
+		keyName = "expeditiousBraceletEquipEnabled",
+		name = "Equip reminder",
+		description = "In combat while on a Slayer task, without an expeditious bracelet or bracelet of slaughter on, show an orange ! when one is in the inventory",
+		section = expeditiousBraceletSection,
+		position = 0
+	)
+	default boolean expeditiousBraceletEquipEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "expeditiousBraceletEquipFlashOverride",
+		name = "Flash equip reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = expeditiousBraceletSection,
+		position = 1
+	)
+	default ReminderOverride expeditiousBraceletEquipFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "expeditiousBraceletEquipNotify",
+		name = "Notify equip reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = expeditiousBraceletSection,
+		position = 2
+	)
+	default ReminderOverride expeditiousBraceletEquipNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Inoculation bracelet",
+		description = "Reminder to put on inoculation bracelet<br><br>In combat with a monster that inflicts disease,<br>without an inoculation bracelet on,<br>with one in the inventory",
+		position = 43,
+		closedByDefault = true
+	)
+	String inoculationBraceletSection = "inoculationBracelet";
+
+	@ConfigItem(
+		keyName = "inoculationBraceletEquipEnabled",
+		name = "Equip reminder",
+		description = "In combat with a monster that inflicts disease, without an inoculation bracelet on, show an orange ! when one is in the inventory",
+		section = inoculationBraceletSection,
+		position = 0
+	)
+	default boolean inoculationBraceletEquipEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "inoculationBraceletEquipFlashOverride",
+		name = "Flash equip reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = inoculationBraceletSection,
+		position = 1
+	)
+	default ReminderOverride inoculationBraceletEquipFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "inoculationBraceletEquipNotify",
+		name = "Notify equip reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = inoculationBraceletSection,
+		position = 2
+	)
+	default ReminderOverride inoculationBraceletEquipNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Dodgy necklace",
+		description = "Reminder to put on dodgy necklace<br><br>While pickpocketing, without a dodgy necklace on,<br>with one in the inventory",
+		position = 44,
+		closedByDefault = true
+	)
+	String dodgyNecklaceSection = "dodgyNecklace";
+
+	@ConfigItem(
+		keyName = "dodgyNecklaceEquipEnabled",
+		name = "Equip reminder",
+		description = "While pickpocketing, without a dodgy necklace on, show an orange ! when one is in the inventory",
+		section = dodgyNecklaceSection,
+		position = 0
+	)
+	default boolean dodgyNecklaceEquipEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "dodgyNecklaceEquipFlashOverride",
+		name = "Flash equip reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = dodgyNecklaceSection,
+		position = 1
+	)
+	default ReminderOverride dodgyNecklaceEquipFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "dodgyNecklaceEquipNotify",
+		name = "Notify equip reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = dodgyNecklaceSection,
+		position = 2
+	)
+	default ReminderOverride dodgyNecklaceEquipNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Bracelet of clay",
+		description = "Reminder to put on bracelet of clay<br><br>While mining clay, without a bracelet of clay on,<br>with one in the inventory",
+		position = 45,
+		closedByDefault = true
+	)
+	String braceletOfClaySection = "braceletOfClay";
+
+	@ConfigItem(
+		keyName = "braceletOfClayEquipEnabled",
+		name = "Equip reminder",
+		description = "While mining clay, without a bracelet of clay on, show an orange ! when one is in the inventory",
+		section = braceletOfClaySection,
+		position = 0
+	)
+	default boolean braceletOfClayEquipEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "braceletOfClayEquipFlashOverride",
+		name = "Flash equip reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = braceletOfClaySection,
+		position = 1
+	)
+	default ReminderOverride braceletOfClayEquipFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "braceletOfClayEquipNotify",
+		name = "Notify equip reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = braceletOfClaySection,
+		position = 2
+	)
+	default ReminderOverride braceletOfClayEquipNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Binding necklace",
+		description = "Reminder to put on binding necklace<br><br>At an elemental altar with essence and runes to combine,<br>without a binding necklace on,<br>with one in the inventory",
+		position = 46,
+		closedByDefault = true
+	)
+	String bindingNecklaceSection = "bindingNecklace";
+
+	@ConfigItem(
+		keyName = "bindingNecklaceEquipEnabled",
+		name = "Equip reminder",
+		description = "At an elemental altar with essence and runes to combine, without a binding necklace on, show an orange ! when one is in the inventory",
+		section = bindingNecklaceSection,
+		position = 0
+	)
+	default boolean bindingNecklaceEquipEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "bindingNecklaceEquipFlashOverride",
+		name = "Flash equip reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = bindingNecklaceSection,
+		position = 1
+	)
+	default ReminderOverride bindingNecklaceEquipFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "bindingNecklaceEquipNotify",
+		name = "Notify equip reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = bindingNecklaceSection,
+		position = 2
+	)
+	default ReminderOverride bindingNecklaceEquipNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Ring of forging",
+		description = "Reminder to put on ring of forging<br><br>While smelting with iron ore, without a ring of forging on,<br>with one in the inventory",
+		position = 47,
+		closedByDefault = true
+	)
+	String ringOfForgingSection = "ringOfForging";
+
+	@ConfigItem(
+		keyName = "ringOfForgingEquipEnabled",
+		name = "Equip reminder",
+		description = "While smelting with iron ore, without a ring of forging on, show an orange ! when one is in the inventory",
+		section = ringOfForgingSection,
+		position = 0
+	)
+	default boolean ringOfForgingEquipEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "ringOfForgingEquipFlashOverride",
+		name = "Flash equip reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = ringOfForgingSection,
+		position = 1
+	)
+	default ReminderOverride ringOfForgingEquipFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "ringOfForgingEquipNotify",
+		name = "Notify equip reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = ringOfForgingSection,
+		position = 2
+	)
+	default ReminderOverride ringOfForgingEquipNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Prescription goggles",
+		description = "Reminder to put on prescription goggles<br><br>While making potions, without prescription goggles on,<br>with a pair in the inventory or the bank",
+		position = 48,
+		closedByDefault = true
+	)
+	String prescriptionGogglesSection = "prescriptionGoggles";
+
+	@ConfigItem(
+		keyName = "prescriptionGogglesEquipEnabled",
+		name = "Equip reminder",
+		description = "While making potions without prescription goggles on, show an orange ! when a pair is in the inventory or the bank",
+		section = prescriptionGogglesSection,
+		position = 0
+	)
+	default boolean prescriptionGogglesEquipEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "prescriptionGogglesEquipFlashOverride",
+		name = "Flash equip reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = prescriptionGogglesSection,
+		position = 1
+	)
+	default ReminderOverride prescriptionGogglesEquipFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "prescriptionGogglesEquipNotify",
+		name = "Notify equip reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = prescriptionGogglesSection,
+		position = 2
+	)
+	default ReminderOverride prescriptionGogglesEquipNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Amulet of chemistry",
+		description = "Reminder to put on amulet of chemistry<br><br>While making potions, without an amulet of chemistry on,<br>with one in the inventory",
+		position = 49,
+		closedByDefault = true
+	)
+	String amuletOfChemistrySection = "amuletOfChemistry";
+
+	@ConfigItem(
+		keyName = "amuletOfChemistryEquipEnabled",
+		name = "Equip reminder",
+		description = "While making potions, without an amulet of chemistry on, show an orange ! when one is in the inventory",
+		section = amuletOfChemistrySection,
+		position = 0
+	)
+	default boolean amuletOfChemistryEquipEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "amuletOfChemistryEquipFlashOverride",
+		name = "Flash equip reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = amuletOfChemistrySection,
+		position = 1
+	)
+	default ReminderOverride amuletOfChemistryEquipFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "amuletOfChemistryEquipNotify",
+		name = "Notify equip reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = amuletOfChemistrySection,
+		position = 2
+	)
+	default ReminderOverride amuletOfChemistryEquipNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Amulet of bounty",
+		description = "Reminder to put on amulet of bounty<br><br>While farming an allotment, without an amulet of bounty on,<br>with one in the inventory",
+		position = 50,
+		closedByDefault = true
+	)
+	String amuletOfBountySection = "amuletOfBounty";
+
+	@ConfigItem(
+		keyName = "amuletOfBountyEquipEnabled",
+		name = "Equip reminder",
+		description = "While farming an allotment, without an amulet of bounty on, show an orange ! when one is in the inventory",
+		section = amuletOfBountySection,
+		position = 0
+	)
+	default boolean amuletOfBountyEquipEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "amuletOfBountyEquipFlashOverride",
+		name = "Flash equip reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = amuletOfBountySection,
+		position = 1
+	)
+	default ReminderOverride amuletOfBountyEquipFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "amuletOfBountyEquipNotify",
+		name = "Notify equip reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = amuletOfBountySection,
+		position = 2
+	)
+	default ReminderOverride amuletOfBountyEquipNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Ring of pursuit",
+		description = "Reminder to put on ring of pursuit<br><br>Carrying a noose wand, without a ring of pursuit on,<br>with one in the inventory",
+		position = 51,
+		closedByDefault = true
+	)
+	String ringOfPursuitSection = "ringOfPursuit";
+
+	@ConfigItem(
+		keyName = "ringOfPursuitEquipEnabled",
+		name = "Equip reminder",
+		description = "Carrying a noose wand, without a ring of pursuit on, show an orange ! when one is in the inventory",
+		section = ringOfPursuitSection,
+		position = 0
+	)
+	default boolean ringOfPursuitEquipEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "ringOfPursuitEquipFlashOverride",
+		name = "Flash equip reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = ringOfPursuitSection,
+		position = 1
+	)
+	default ReminderOverride ringOfPursuitEquipFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "ringOfPursuitEquipNotify",
+		name = "Notify equip reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = ringOfPursuitSection,
+		position = 2
+	)
+	default ReminderOverride ringOfPursuitEquipNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Flamtaer bracelet",
+		description = "Reminder to put on Flamtaer bracelet<br><br>While repairing the Shades of Mort'ton temple,<br>without a Flamtaer bracelet on,<br>with one in the inventory",
+		position = 52,
+		closedByDefault = true
+	)
+	String flamtaerBraceletSection = "flamtaerBracelet";
+
+	@ConfigItem(
+		keyName = "flamtaerBraceletEquipEnabled",
+		name = "Equip reminder",
+		description = "While repairing the Shades of Mort'ton temple, without a Flamtaer bracelet on, show an orange ! when one is in the inventory",
+		section = flamtaerBraceletSection,
+		position = 0
+	)
+	default boolean flamtaerBraceletEquipEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "flamtaerBraceletEquipFlashOverride",
+		name = "Flash equip reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = flamtaerBraceletSection,
+		position = 1
+	)
+	default ReminderOverride flamtaerBraceletEquipFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "flamtaerBraceletEquipNotify",
+		name = "Notify equip reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = flamtaerBraceletSection,
+		position = 2
+	)
+	default ReminderOverride flamtaerBraceletEquipNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Salve amulet",
+		description = "Reminder to put on a salve amulet<br><br>Fighting an undead monster without a salve amulet on that works<br>with your combat style (only imbued ones work with ranged and magic),<br>with one in the inventory",
+		position = 33,
+		closedByDefault = true
+	)
+	String salveAmuletSection = "salveAmulet";
+
+	@ConfigItem(
+		keyName = "salveAmuletEquipEnabled",
+		name = "Equip reminder",
+		description = "Fighting an undead monster without a salve amulet on that works with your combat style, show an orange ! when one is in the inventory",
+		section = salveAmuletSection,
+		position = 0
+	)
+	default boolean salveAmuletEquipEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "salveAmuletEquipFlashOverride",
+		name = "Flash equip reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = salveAmuletSection,
+		position = 1
+	)
+	default ReminderOverride salveAmuletEquipFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "salveAmuletEquipNotify",
+		name = "Notify equip reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = salveAmuletSection,
+		position = 2
+	)
+	default ReminderOverride salveAmuletEquipNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigSection(
+		name = "Amulet of blood fury",
+		description = "Reminder to take off the amulet of blood fury<br><br>Fighting with melee wearing it, with health at or above the threshold:<br>its charges are spent on every successful hit, and healing is wasted at full health",
+		position = 34,
+		closedByDefault = true
+	)
+	String amuletOfBloodFurySection = "amuletOfBloodFury";
+
+	@ConfigItem(
+		keyName = "amuletOfBloodFuryEquipEnabled",
+		name = "Unequip reminder",
+		description = "Fighting with melee wearing the amulet of blood fury, with health at or above the threshold, show an orange ! to take it off (or swap to another amulet in the inventory)",
+		section = amuletOfBloodFurySection,
+		position = 0
+	)
+	default boolean amuletOfBloodFuryEquipEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "amuletOfBloodFuryEquipFlashOverride",
+		name = "Flash unequip reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = amuletOfBloodFurySection,
+		position = 1
+	)
+	default ReminderOverride amuletOfBloodFuryEquipFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "amuletOfBloodFuryEquipNotify",
+		name = "Notify unequip reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = amuletOfBloodFurySection,
+		position = 2
+	)
+	default ReminderOverride amuletOfBloodFuryEquipNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "amuletOfBloodFuryHealthThreshold",
+		name = "Remind at health",
+		description = "Remind when your Hitpoints are at or above this % of your Hitpoints level",
+		section = amuletOfBloodFurySection,
+		position = 3
+	)
+	@Range(min = 1, max = 100)
+	@Units(Units.PERCENT)
+	default int amuletOfBloodFuryHealthThreshold()
+	{
+		return 95;
+	}
+
+	@ConfigSection(
+		name = "Ruby/Diamond bolts",
+		description = "Reminder to switch between ruby and diamond bolts (e)<br><br>Fighting an NPC with ranged and a crossbow, with one kind<br>equipped and the other in the inventory, when the other<br>deals more damage per shot. Ruby is best while the target<br>has a lot of HP left, diamond once it's low",
+		position = 35,
+		closedByDefault = true
+	)
+	String rubyDiamondBoltsSection = "rubyDiamondBolts";
+
+	@ConfigItem(
+		keyName = "rubyDiamondBoltsEquipEnabled",
+		name = "Switch reminder",
+		description = "Show the bolts to switch to with orange swap arrows, when they'd deal more damage per shot",
+		section = rubyDiamondBoltsSection,
+		position = 0
+	)
+	default boolean rubyDiamondBoltsEquipEnabled()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "rubyDiamondBoltsEquipFlashOverride",
+		name = "Flash switch reminder",
+		description = "Default follows the global Flash reminders setting",
+		section = rubyDiamondBoltsSection,
+		position = 1
+	)
+	default ReminderOverride rubyDiamondBoltsEquipFlash()
+	{
+		return ReminderOverride.DEFAULT;
+	}
+
+	@ConfigItem(
+		keyName = "rubyDiamondBoltsEquipNotify",
+		name = "Notify switch reminder",
+		description = "Default follows the global Notify setting. On uses the global notification's sound and other settings",
+		section = rubyDiamondBoltsSection,
+		position = 2
+	)
+	default ReminderOverride rubyDiamondBoltsEquipNotify()
+	{
+		return ReminderOverride.DEFAULT;
+	}
 }

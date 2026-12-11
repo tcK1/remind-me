@@ -2,6 +2,9 @@ package com.remindme;
 
 import com.remindme.boost.BoostReminder;
 import com.remindme.boost.SkillingBoostReminder;
+import com.remindme.equipment.ActivityTracker;
+import com.remindme.equipment.BoltSwitchReminder;
+import com.remindme.equipment.EquipmentReminder;
 import com.remindme.spell.ChargeReminder;
 import com.remindme.spell.DeathChargeReminder;
 import com.remindme.spell.MagicImbueReminder;
@@ -26,8 +29,8 @@ import net.runelite.client.plugins.PluginDescriptor;
 
 @PluginDescriptor(
 	name = "Remind Me",
-	description = "Reminders for things you keep forgetting, like casting thralls or Vengeance, or drinking boost potions",
-	tags = {"reminder", "hint", "thrall", "vengeance", "death charge", "spell", "potion", "boost", "special attack", "mining", "woodcutting", "fishing", "remind me"}
+	description = "Reminders for things you keep forgetting, like casting thralls or Vengeance, drinking boost potions, or wearing charged jewellery",
+	tags = {"reminder", "hint", "thrall", "vengeance", "death charge", "spell", "potion", "boost", "special attack", "mining", "woodcutting", "fishing", "jewellery", "recoil", "bolts", "remind me"}
 )
 public class RemindMePlugin extends Plugin
 {
@@ -85,6 +88,15 @@ public class RemindMePlugin extends Plugin
 	@Inject
 	private SkillingBoostReminder skillingBoostReminder;
 
+	@Inject
+	private ActivityTracker activityTracker;
+
+	@Inject
+	private EquipmentReminder equipmentReminder;
+
+	@Inject
+	private BoltSwitchReminder boltSwitchReminder;
+
 	// What the reminders rely on, kept up to date from game events.
 	private List<Object> trackers;
 
@@ -95,14 +107,16 @@ public class RemindMePlugin extends Plugin
 	protected void startUp()
 	{
 		resetTrackers();
-		trackers = List.of(combatTracker, bankTracker, combatStyleTracker, spellCastTracker);
+		trackers = List.of(combatTracker, bankTracker, combatStyleTracker, spellCastTracker,
+			activityTracker);
 		trackers.forEach(eventBus::register);
 		clientThread.invoke(bankTracker::scanScene);
 
 		displayFactory.startUp(this);
 		reminders = List.of(chargeReminder, vengeanceReminder, magicImbueReminder, shadowVeilReminder,
 			markOfDarknessReminder, wardOfArceuusReminder, thrallReminder, deathChargeReminder,
-			boostReminder, skillingBoostReminder);
+			boostReminder, skillingBoostReminder,
+			equipmentReminder, boltSwitchReminder);
 		for (Reminder reminder : reminders)
 		{
 			reminder.startUp(this);
@@ -152,6 +166,7 @@ public class RemindMePlugin extends Plugin
 		combatStyleTracker.reset();
 		spellCastTracker.reset();
 		questTracker.reset();
+		activityTracker.reset();
 	}
 
 	@Provides

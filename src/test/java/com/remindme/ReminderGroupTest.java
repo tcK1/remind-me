@@ -56,7 +56,7 @@ public class ReminderGroupTest
 		@Override
 		protected ReminderMark editModeMark()
 		{
-			return ReminderMark.MISSING;
+			return ReminderMark.EQUIP;
 		}
 
 		@Override
@@ -169,7 +169,7 @@ public class ReminderGroupTest
 		group.update();
 		Shown red = fixture.shown(RED);
 		assertNotNull(red);
-		assertEquals(ReminderMark.MISSING, red.getMark());
+		assertEquals(ReminderMark.EQUIP, red.getMark());
 		assertEquals("RED_THING reminder (edit mode)", red.getTooltip());
 		assertNull(fixture.shown(BLUE));
 		assertEquals(0, group.checks);

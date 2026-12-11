@@ -27,6 +27,7 @@ import net.runelite.client.config.ConfigManager;
 import net.runelite.client.config.RuneLiteConfig;
 import net.runelite.client.eventbus.EventBus;
 import net.runelite.client.game.ItemManager;
+import net.runelite.client.game.NPCManager;
 import net.runelite.client.game.SpriteManager;
 import net.runelite.client.ui.overlay.Overlay;
 import net.runelite.client.ui.overlay.OverlayManager;
@@ -42,8 +43,9 @@ import org.mockito.ArgumentCaptor;
  */
 public class RemindMePluginWiringTest
 {
-	// 8 spells, 3 combat and 3 skilling boosts, plus the group overlay.
-	private static final int OVERLAYS = 8 + 3 + 3 + 1;
+	// 8 spells, 3 combat and 3 skilling boosts, the equipment items and bolts, plus the group overlay.
+	private static final int OVERLAYS = 8 + 3 + 3
+		+ com.remindme.equipment.EquipmentReminderAccess.count() + 1 + 1;
 
 	private final Client client = mock(Client.class);
 	private final EventBus eventBus = mock(EventBus.class);
@@ -87,6 +89,7 @@ public class RemindMePluginWiringTest
 				bind(RuneLiteConfig.class).toInstance(mock(RuneLiteConfig.class));
 				bind(ItemManager.class).toInstance(mock(ItemManager.class, org.mockito.Answers.RETURNS_MOCKS));
 				bind(SpriteManager.class).toInstance(mock(SpriteManager.class));
+				bind(NPCManager.class).toInstance(mock(NPCManager.class));
 				bind(Notifier.class).toInstance(mock(Notifier.class));
 				bind(OverlayManager.class).toInstance(overlayManager);
 				bind(InfoBoxManager.class).toInstance(mock(InfoBoxManager.class));
@@ -102,8 +105,8 @@ public class RemindMePluginWiringTest
 		plugin.startUp();
 		ArgumentCaptor<Overlay> added = ArgumentCaptor.forClass(Overlay.class);
 		verify(overlayManager, times(OVERLAYS)).add(added.capture());
-		// 4 trackers and 10 reminders.
-		verify(eventBus, times(14)).register(any(Object.class));
+		// 5 trackers and 12 reminders.
+		verify(eventBus, times(17)).register(any(Object.class));
 
 		for (int i = 0; i < 3; i++)
 		{
@@ -116,7 +119,7 @@ public class RemindMePluginWiringTest
 		plugin.onGameTick(new GameTick());
 
 		plugin.shutDown();
-		verify(eventBus, times(14)).unregister(any(Object.class));
+		verify(eventBus, times(17)).unregister(any(Object.class));
 		verify(overlayManager, times(OVERLAYS)).remove(any(Overlay.class));
 		for (Overlay overlay : added.getAllValues())
 		{
